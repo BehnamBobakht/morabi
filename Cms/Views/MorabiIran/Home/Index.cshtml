@@ -9,17 +9,69 @@
     @Html.Partial("~/Views/Default/Seo/Home_Index.cshtml")
 }
 @section Head{
-    <link rel="stylesheet" href="/assets/@BaseWebsite.WebsiteLabel/css/home-redesign.css?v=16" />
+    <link rel="stylesheet" href="/assets/@BaseWebsite.WebsiteLabel/css/home-redesign.css?v=17" />
+    <style>
+        #popIndex.modal {
+            position: fixed !important;
+            z-index: 12000 !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            margin: 0 !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+        #popIndex .modal-dialog {
+            position: relative !important;
+            z-index: 1 !important;
+            margin: 30px auto !important;
+        }
+        .modal-backdrop {
+            position: fixed !important;
+            z-index: 11990 !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+        }
+        @@media (max-width: 767px) {
+            #popIndex .modal-dialog { margin: 14px auto !important; }
+        }
+    </style>
 }
 @Html.Partial("~/Views/" + BaseWebsite.WebsiteLabel + "/Home/_HomeRedesign.cshtml")
 @Html.Action("Search", "Banner", new { bacategory = "PopUpbanner", baSize = 1, baviewName = "_PopUpbanner" })
 
 @section endScripts {
     <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+
         window.addEventListener('load', function () {
             var popup = document.getElementById('popIndex');
             if (popup && window.jQuery && jQuery.fn.modal) {
+                // Keep the modal outside the page-flow content. Bootstrap focuses the
+                // modal on show; when it lives after the footer that focus can scroll
+                // desktop browsers to the bottom of the page.
+                document.body.insertBefore(popup, document.body.firstChild);
+
+                var forcePageTop = function () {
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                    window.scrollTo(0, 0);
+                };
+
+                forcePageTop();
+                jQuery(popup).one('shown.bs.modal', function () {
+                    forcePageTop();
+                    window.requestAnimationFrame(forcePageTop);
+                    window.setTimeout(forcePageTop, 50);
+                    window.setTimeout(forcePageTop, 250);
+                });
                 jQuery(popup).modal('show');
+                forcePageTop();
             }
         });
     </script>

@@ -20,6 +20,40 @@
 
     breadcrumb.Add(new BreadcrumbVm() { Title = Resource.Lang.SignUp, Url = "" });
 }
+<section class="cms-auth-page cms-register-page">
+    <div class="cms-auth-card cms-register-card">
+        <div class="cms-auth-brand">
+            <span class="cms-auth-eyebrow">عضویت در مربی ایران</span>
+            <h1 class="cms-auth-heading">ساخت حساب کاربری</h1>
+            <p class="cms-auth-lead">اگر برای اولین‌بار وارد مربی ایران می‌شوید، حساب خود را بسازید.<br />قبلاً ثبت‌نام کرده‌اید؟ از بخش ورود وارد پروفایل شوید.</p>
+        </div>
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post, new { @class = "cms-auth-form" }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="back" value="@ViewBag.back" />
+            if (!string.IsNullOrWhiteSpace(message.Body)) { <div class="cms-auth-error">@message.Body</div> }
+            <div class="cms-auth-grid">
+                <div><label for="FullName">نام</label>@Html.TextBoxFor(x => x.FullName, new { @class = "cms-auth-input", autocomplete = "given-name", required = "required", placeholder = "نام فارسی" })</div>
+                <div><label for="LatName">نام خانوادگی</label>@Html.TextBoxFor(x => x.LatName, new { @class = "cms-auth-input", autocomplete = "family-name", required = "required", placeholder = "نام خانوادگی فارسی" })</div>
+                <div><label for="FullNameEn">نام انگلیسی(بصورت دقیق و صحیح وارد کنید)</label>@Html.TextBoxFor(x => x.FullNameEn, new { @class = "cms-auth-input cms-ltr-input", autocomplete = "given-name", required = "required", dir = "ltr", pattern = "[A-Za-z][A-Za-z .'-]*", title = "نام را فقط با حروف انگلیسی وارد کنید", placeholder = "First name" })</div>
+                <div><label for="LatNameEn">نام خانوادگی انگلیسی(بصورت دقیق و صحیح وارد کنید)</label>@Html.TextBoxFor(x => x.LatNameEn, new { @class = "cms-auth-input cms-ltr-input", autocomplete = "family-name", required = "required", dir = "ltr", pattern = "[A-Za-z][A-Za-z .'-]*", title = "نام خانوادگی را فقط با حروف انگلیسی وارد کنید", placeholder = "Last name" })</div>
+            </div>
+            <label for="Mobile">شماره موبایل</label>
+            @Html.TextBoxFor(x => x.Mobile, new { @class = "cms-auth-input cms-ltr-input", autocomplete = "tel", inputmode = "numeric", required = "required", dir = "ltr", maxlength = "11", placeholder = "09xxxxxxxxx" })
+            <label for="NationalCode">کد ملی</label>
+            @Html.TextBoxFor(x => x.NationalCode, new { @class = "cms-auth-input cms-ltr-input", inputmode = "numeric", required = "required", dir = "ltr", maxlength = "10", placeholder = "کد ملی ۱۰ رقمی" })
+            <label for="StateId">استان</label>
+            @Html.DropDownListFor(x => x.StateId, (SelectList)ViewBag.States, "استان خود را انتخاب کنید", new { @class = "cms-auth-input cms-auth-select", required = "required" })
+            <div class="cms-auth-grid">
+                <div><label for="Password">رمز عبور</label>@Html.PasswordFor(x => x.Password, new { @class = "cms-auth-input", autocomplete = "new-password", required = "required", placeholder = "رمز عبور" })</div>
+                <div><label for="ConfirmPassword">تکرار رمز عبور</label><input class="cms-auth-input" id="ConfirmPassword" type="password" name="ConfirmPassword" autocomplete="new-password" placeholder="تکرار رمز عبور" required /></div>
+            </div>
+            <button class="cms-auth-submit text-center" type="submit">ثبت‌ نام و ورود</button>
+        }
+    <p class="cms-auth-switch">قبلاً ثبت ‌نام کرده‌اید؟ <a href="@Url.RouteUrl("Login",new{back=ViewBag.back})">وارد شوید</a> <span>|</span> <a href="@Url.RouteUrl("NationalCodeLogin",new{back=ViewBag.back})">ورود با کد ملی</a><span aria-hidden="true">|</span> <a href="@Url.RouteUrl("Forget")">فراموشی رمز عبور</a></p>
+    </div>
+</section>
+@*
 @section Head{
 
     <link href="~/Areas/Store/assets/plugins/bootstrap-jalali-datepicker-master/bootstrap-datepicker.min.css" rel="stylesheet" />
@@ -50,10 +84,13 @@
             <div class="col-lg-4 col-md-6 p-0 login_col">
                 <div class="loginBox">
                     <div class="section-title central flex-column">
-                        <h1>@Resource.Lang.SignUp</h1>
+                        <h1>ثبت نام ویژه شرکت کنندگانی که برای اولین بار در سایت ثبت نام می کنند.</h1>
                     </div>
                     <div class="login-register-text">
-                        @Html.Action("Search", "Banner", new { bacategory = "RegisterBanner2", baviewName = "_LoginText", baSize = 1 })
+                        <p class="alert alert-warning">
+                            در صورتی که قبلا در سایت ثبت نام داشته اید
+                            از بخش ورود وارد سایت پروفایل خود بشید
+                        </p>
                     </div>
                     <div class="form_page_content mt-3">
                         <div class="form_box">
@@ -101,6 +138,7 @@
         </div>
     </div>
 </section>
+*@
 
 
 

@@ -1,0 +1,32 @@
+@model Coaching.Models.CoachingCoursesViewModel
+@{ ViewBag.Title = "Courses"; }
+
+<header class="courses-page__header">
+    <span>INTERNATIONAL SPORTS COACHING ACADEMY</span>
+    <h1>Our Courses</h1>
+    <p>Explore held programs and upcoming professional coaching courses.</p>
+</header>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error)) { <div class="notice error">@Model.Error</div> }
+
+@helper CourseCards(IEnumerable<Coaching.Models.CoachingContentItem> items)
+{
+    <div class="courses-page__grid">
+        @foreach (var item in items)
+        {
+            <a class="courses-page__card" href="@Url.RouteUrl("CoachingCourseDetails", new { id = item.Id })">
+                <img src="@item.PictureUrl" alt="@item.Title" />
+                <div><h2>@item.Title</h2><p>@item.ShortDescription</p><span>View course →</span></div>
+            </a>
+        }
+    </div>
+}
+
+<section class="courses-page__section">
+    <div class="section-title"><i></i><h2>Held Courses</h2><span></span></div>
+    @CourseCards(Model.HeldCourses)
+</section>
+<section class="courses-page__section">
+    <div class="section-title"><i></i><h2>Upcoming Courses</h2><span></span></div>
+    @CourseCards(Model.FutureCourses)
+</section>

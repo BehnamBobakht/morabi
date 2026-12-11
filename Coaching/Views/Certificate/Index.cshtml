@@ -1,0 +1,21 @@
+@model Coaching.Models.CertificateIndexViewModel
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
+@{ ViewBag.Title = "Registered Certificates"; }
+
+<section class="certificate-page">
+    <header class="certificate-page__head">
+        <div><small>MORABI IRAN ACADEMY</small><h1>Registered Certificates</h1><p>Verify and browse officially registered coaching certificates.</p></div>
+        <form method="get" class="certificate-search"><input name="search" value="@Model.Search" placeholder="Name, title or certificate code" /><button type="submit">Search</button></form>
+    </header>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error)) { <div class="notice error">@Model.Error</div> }
+else if (Model.Result.Items.Count == 0) { <div class="empty-state">No certificate was found.</div> }
+else
+{
+    <div class="certificate-table-wrap">
+        <table class="certificate-table"><thead><tr><th>Certificate Holder</th><th>Certificate</th><th>Code</th><th>Date</th></tr></thead>
+        <tbody>@foreach (var item in Model.Result.Items) { <tr><td><div class="certificate-person">@if (!string.IsNullOrWhiteSpace(item.PersonalPictureUrl)) { <img src="@item.PersonalPictureUrl" alt="@item.EnglishFullName" /> } else { <span></span> }<b>@item.EnglishFullName</b></div></td><td><span class="certificate-badge">@item.CertificateTitle</span></td><td><span class="certificate-code-pill">@item.CertificateCode</span></td><td>@item.CertificateDate</td></tr> }</tbody></table>
+    </div>
+    if (Model.Result.TotalPages > 1) { <nav class="certificate-pagination">@for (var p = 1; p <= Model.Result.TotalPages; p++) { <a class="@(p == Model.Result.PageIndex ? "active" : "")" href="@Url.Action("Index", new { search = Model.Search, pageIndex = p })">@p</a> }</nav> }
+}
+</section>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title | مربی ایران</title>
+    <link rel="stylesheet" href="~/Assets/css/anjomanmax.css" />
+    <link rel="stylesheet" href="~/Assets/css/coaching.css" />
+    <link rel="stylesheet" href="~/Assets/css/coaching-home.css" />
+    <link rel="stylesheet" href="~/Assets/css/coaching-slider.css" />
+    <link rel="stylesheet" href="~/Assets/css/coaching-dynamic.css" />
+    <link rel="stylesheet" href="~/Assets/css/coaching-header-fix.css" />
+    <link rel="stylesheet" href="~/Assets/css/coaching-detail.css" />
+    <style id="coaching-responsive-fixes">
+        .coaching-mobile-menu-button{display:none;border:0;background:#adff00;color:#111;width:44px;height:44px;border-radius:10px;font-size:25px;font-weight:900;line-height:1;cursor:pointer}
+        body>footer:not(.coaching-global-footer){display:none!important}
+        .coaching-global-footer{display:block!important;background:#151816;color:#fff;padding:48px 24px;margin-top:55px}
+        .coaching-global-footer__inner{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:38px;align-items:start}
+        .coaching-global-footer__brand img{display:block;width:190px;max-width:100%;height:auto;margin-bottom:14px}.coaching-global-footer__brand p{margin:0;color:#ddd}
+        .coaching-global-footer h3{margin:0 0 16px;color:#fff}.coaching-global-footer a{display:block;width:max-content;max-width:100%;margin:0 0 9px;color:#eee!important;text-decoration:none!important}.coaching-global-footer a:hover{color:#adff00!important}
+        @@media (min-width:769px){.course-detail-title,.course-detail h1,.course-details h1,.content-detail h1,[class*="detail"] h1{white-space:nowrap!important;font-size:clamp(32px,3.8vw,60px)!important}}
+        @@media (max-width:768px){
+            .coaching-mobile-menu-button{display:inline-flex;align-items:center;justify-content:center;order:3}
+            header nav.coaching-mobile-nav{display:none!important;position:absolute!important;z-index:1000;top:100%;left:16px;right:16px;padding:12px!important;background:#151816!important;border-radius:12px!important;box-shadow:0 16px 35px rgba(0,0,0,.25)!important;flex-direction:column!important;gap:4px!important}
+            header nav.coaching-mobile-nav.is-open{display:flex!important}
+            header nav.coaching-mobile-nav a{display:block!important;padding:11px 14px!important;color:#fff!important;text-decoration:none!important;border-radius:8px!important;text-align:left!important}
+            header nav.coaching-mobile-nav a:hover{color:#111!important;background:#adff00!important}
+            header{position:relative!important}
+            .course-slider-track,.courses-slider-track,.coaching-slider-track,.partner-slider-track,.partners-slider-track,[class*="slider-track"],.swiper-wrapper{grid-auto-columns:100%!important}
+            .course-slider-track>* ,.courses-slider-track>* ,.coaching-slider-track>* ,.partner-slider-track>* ,.partners-slider-track>* ,[class*="slider-track"]>* ,.swiper-slide{flex:0 0 100%!important;width:100%!important;max-width:100%!important}
+            footer .footer-grid,.site-footer .footer-grid,.coaching-footer .footer-content,footer [class*="footer-grid"],footer [class*="footer-content"]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;align-items:start!important}
+            footer .footer-brand,.site-footer .footer-brand,.coaching-footer .footer-brand{grid-column:1/-1!important;text-align:center!important}
+            footer h3,footer h4{font-size:13px!important;white-space:nowrap!important}
+            footer a,footer p{font-size:11px!important;overflow-wrap:anywhere!important}
+            .coaching-global-footer{padding:34px 12px;margin-top:35px;overflow:hidden}
+            .coaching-global-footer__inner{grid-template-columns:minmax(0,.72fr) minmax(0,1.08fr) minmax(0,1.55fr)!important;gap:8px!important;width:100%!important}
+            .coaching-global-footer__inner>div{min-width:0!important}
+            .coaching-global-footer__brand{grid-column:1/-1!important;text-align:center}.coaching-global-footer__brand img{width:145px;margin:0 auto 10px}.coaching-global-footer__brand p{font-size:12px!important}
+            .coaching-global-footer__social>div{display:flex;gap:4px;align-items:center;white-space:nowrap}.coaching-global-footer__social a{font-size:9px!important;margin:0!important;letter-spacing:-.25px!important}
+        }
+    </style>
+</head>
+<body>
+    <div class="top-strip"><span>☎ +98 919 878 0458</span><span>✉ info@morabiiran.com</span></div>
+    <header class="site-header">
+        <a href="@Url.Action("Index", "CoachingContent")" class="brand">
+            <img src="~/Assets/images/coaching-home/CochesLogo.webp" alt="Morabi Iran" />
+            <span>INTERNATIONAL SPORTS COACHING ACADEMY</span>
+        </a>
+        <nav>
+            <a href="@Url.Action("Index", "CoachingContent")">Home</a>
+            <a href="@Url.RouteUrl("CoachingCourses")">Courses</a>
+            <a href="@Url.RouteUrl("CoachingAbout")">About</a>
+        </nav>
+        <a class="sign-in" href="@Url.Action("Index", "Certificate")">Certificates</a>
+    </header>
+    <main class="page-shell">@RenderBody()</main>
+    <script src="~/Assets/js/coaching-slider.js"></script>
+    <footer class="coaching-global-footer">
+        <div class="coaching-global-footer__inner">
+            <div class="coaching-global-footer__brand">
+                <img src="@Url.Content("~/Assets/images/coaching-home/CochesLogo.webp")" alt="Morabi Iran" />
+                <p>International Sports Coaching Academy</p>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <a href="@Url.Content("~/")">Home</a>
+                <a href="@Url.Action("Courses", "CoachingContent")">Courses</a>
+                <a href="@Url.Action("About", "CoachingContent")">About</a>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <a href="tel:+989198780458">+98 919 878 0458</a>
+                <a href="mailto:info@morabiiran.com">info@morabiiran.com</a>
+            </div>
+            <div class="coaching-global-footer__social">
+                <h3>Follow Us</h3>
+                <div><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Telegram</a></div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            document.title = document.title.replace(/MORABI IRAN ACADEMY/g, '').trim();
+            var brandTextWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+            var brandTextNode;
+            while ((brandTextNode = brandTextWalker.nextNode())) {
+                if (brandTextNode.nodeValue.indexOf('MORABI IRAN ACADEMY') !== -1) {
+                    brandTextNode.nodeValue = brandTextNode.nodeValue.replace(/MORABI IRAN ACADEMY/g, '').trim();
+                }
+            }
+            var header = document.querySelector('header');
+            var nav = header && header.querySelector('nav');
+            if (!header || !nav || header.querySelector('.coaching-mobile-menu-button')) return;
+            nav.classList.add('coaching-mobile-nav');
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'coaching-mobile-menu-button';
+            button.setAttribute('aria-label', 'Open menu');
+            button.setAttribute('aria-expanded', 'false');
+            button.innerHTML = '&#9776;';
+            button.onclick = function () {
+                var open = nav.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', open ? 'true' : 'false');
+                button.innerHTML = open ? '&times;' : '&#9776;';
+            };
+            nav.parentNode.insertBefore(button, nav.nextSibling);
+        }());
+    </script>
+</body>
+</html>

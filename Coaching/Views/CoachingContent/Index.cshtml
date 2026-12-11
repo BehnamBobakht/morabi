@@ -1,0 +1,64 @@
+@model Coaching.Models.CoachingHomeViewModel
+@using System.Linq
+@{ ViewBag.Title = "International Sports Coaching Academy"; }
+
+<section class="coach-hero" id="home">
+    @foreach (var item in Model.Sliders.Select((value, index) => new { value, index }))
+    {
+        <article class="coach-hero__slide @(item.index == 0 ? "active" : "")">
+            <img src="@item.value.PictureUrl" alt="@item.value.Title" />
+            <div class="coach-hero__shade"></div>
+            <div class="coach-hero__content"><span>INTERNATIONAL SPORTS COACHING ACADEMY</span><h1>@item.value.Title</h1><p>@item.value.ShortDescription</p><a href="#held">Explore Courses <b>→</b></a></div>
+        </article>
+    }
+    <div class="hero-dots">@for (var i = 0; i < Model.Sliders.Count; i++) { <button type="button" class="@(i == 0 ? "active" : "")" data-slide="@i" aria-label="Slide @(i + 1)"></button> }</div>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.Error)) { <div class="notice error">@Model.Error</div> }
+
+<section class="home-section" id="held">
+    <header class="section-title"><i></i><h2>Held Courses</h2><span></span></header>
+    <div class="slider-shell">
+        <button class="slide-button prev" type="button" aria-label="Previous">‹</button>
+        <div class="visual-grid slider-track">
+            @foreach (var item in Model.HeldCourses) { <a class="visual-card" href="@Url.RouteUrl("CoachingCourseDetails", new { id = item.Id })"><img src="@item.PictureUrl" alt="@item.Title" /><h3>@item.Title</h3></a> }
+        </div>
+        <button class="slide-button next" type="button" aria-label="Next">›</button>
+    </div>
+</section>
+
+<section class="home-section" id="upcoming">
+    <header class="section-title"><i></i><h2>Upcoming Courses</h2><span></span></header>
+    <div class="slider-shell">
+        <button class="slide-button prev" type="button" aria-label="Previous">‹</button>
+        <div class="visual-grid past-grid slider-track">
+            @foreach (var item in Model.FutureCourses) { <a class="visual-card" href="@Url.RouteUrl("CoachingCourseDetails", new { id = item.Id })"><img src="@item.PictureUrl" alt="@item.Title" /><h3>@item.Title</h3></a> }
+        </div>
+        <button class="slide-button next" type="button" aria-label="Next">›</button>
+    </div>
+</section>
+
+<section class="home-section partners">
+    <header class="section-title"><i></i><h2>Our Partners</h2><span></span></header>
+    <div class="slider-shell">
+        <button class="slide-button prev" type="button" aria-label="Previous">‹</button>
+        <div class="partner-grid slider-track">
+            @foreach (var item in Model.Partners) { <div><img src="@item.PictureUrl" alt="@item.Title" /><b>@item.Title</b></div> }
+        </div>
+        <button class="slide-button next" type="button" aria-label="Next">›</button>
+    </div>
+</section>
+
+<section class="home-section certificates">
+    <header class="section-title"><i></i><h2>Certificates</h2><span></span><a class="section-link" href="@Url.Action("Index", "Certificate")">Registered Certificates →</a></header>
+    <div class="certificate-list">
+        @foreach (var item in Model.CertificateTypes) { <a href="@Url.Action("Index", "Certificate")"><i>▤</i><b>@item.Title</b><span>›</span></a> }
+    </div>
+</section>
+
+<footer class="coach-footer">
+    <div class="footer-brand"><img src="~/Assets/images/coaching-home/CochesLogo.webp" alt="Morabi Iran" /><p>International Sports Coaching Academy</p></div>
+    <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#upcoming">Courses</a><a href="#">About</a><a href="#">Contact</a></div>
+    <div><h4>Contact</h4><p>+98 919 878 0458</p><p>info@morabiiran.com</p></div>
+    <div><h4>Follow Us</h4><p>Instagram</p><p>YouTube</p><p>Telegram</p></div>
+</footer>

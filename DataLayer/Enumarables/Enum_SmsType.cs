@@ -30,6 +30,8 @@ namespace DataLayer.Enumarables
         RECOVER_PASSWORD,
         ACCOUNT_SendCodeVerify,
         CONTACTUS_REGISTER,
+        COURSE_ENROLL_SUCCESS,
+        MEDIA_COURSE_ENROLL_SUCCESS,
 
     }
 }

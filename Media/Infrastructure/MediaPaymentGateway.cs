@@ -4,6 +4,8 @@ using DataLayer.Enumarables;
 using DataLayer.ViewModels;
 using System;
 using System.Collections.Generic;
+using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
@@ -209,6 +211,38 @@ namespace Media.Infrastructure
             }
             context.AccountOrder.Update(parentOrder);
             context.Save();
+
+            var account = parentOrder.Account ?? context.Account.GetById(parentOrder.AccountId);
+            var courses = parentOrder.AccountOrder1
+                .SelectMany(order => order.AccountOrderProduct)
+                .Select(orderProduct => orderProduct.Product)
+                .Where(product => product != null)
+                .GroupBy(product => product.ID)
+                .Select(group => group.First())
+                .ToList();
+            var trackingCode = string.IsNullOrWhiteSpace(payment.RefNumber) || payment.RefNumber == "پرداخت رایگان"
+                ? parentOrder.ID.ToString()
+                : payment.RefNumber;
+            foreach (var course in courses)
+            {
+                var firstSessionId = FirstActiveCourseSessionId(course.ID);
+                if (firstSessionId.HasValue)
+                    BaseSms.SaveMediaCourseEnrollmentSms(context, account, course, trackingCode, firstSessionId.Value);
+            }
+        }
+
+        private static int? FirstActiveCourseSessionId(int productId)
+        {
+            using (var connection = MediaDatabase.Open())
+            using (var command = new SqlCommand(@"SELECT TOP (1) ID
+                FROM dbo.CourseVideoSession
+                WHERE ProductId=@ProductId AND Active=1
+                ORDER BY SortOrder,ID", connection))
+            {
+                command.Parameters.Add("@ProductId", SqlDbType.Int).Value = productId;
+                var value = command.ExecuteScalar();
+                return value == null || value == DBNull.Value ? (int?)null : Convert.ToInt32(value);
+            }
         }
     }
 }

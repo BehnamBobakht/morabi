@@ -14,10 +14,17 @@ namespace Panel.Areas.Crm.Controllers
     {
         private UnitOfWork _context = new UnitOfWork();
 
+        [HttpGet]
         public ActionResult Index()
         {
             _context.Permission.CheckPagePermission(_context.SiteUser.GetCurrentUser(), Enum_Permission.NewsletterGroup);
-            return View(_context.NewsLetter.GetAll());
+            DateTime today = DateTime.Today;
+            var newsletters = _context.NewsLetter.GetAll()
+                .Where(item => item.Datetime >= today)
+                .OrderByDescending(item => item.Datetime)
+                .ToList();
+
+            return View(newsletters);
         }
 
         public ActionResult Create()

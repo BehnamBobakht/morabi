@@ -7,6 +7,7 @@ namespace Media.Models
         public int ID { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
+        public string TeacherNameFa { get; set; }
         public string ImageUrl { get; set; }
         public bool IsOwned { get; set; }
         public bool HasVideos { get; set; }

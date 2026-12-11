@@ -28,8 +28,6 @@
 {
 
 <main>
-    @Html.Action("Search", "Banner", new { bacategory = "PopUpbanner", baSize = 1, baviewName = "_PopUpbanner" })
-
     <section class="site_loaction">
         <div class="container">
             <nav aria-label="breadcrumb">
@@ -450,10 +448,5 @@ else
 @section endScripts{
     <script>
         initializeSearchPageScript()
-    </script>
-    <script type="text/javascript">
-        $(window).on('load', function () {
-            $('#popIndex').modal('show');
-        });
     </script>
 }

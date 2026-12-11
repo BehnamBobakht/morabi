@@ -1,0 +1,87 @@
+@model Panel.Areas.Content.Models.CoachingContentFormModel
+@using System.Web.Mvc
+@using System.Collections.Generic
+
+@Html.HiddenFor(model => model.ID)
+@Html.HiddenFor(model => model.PictureId)
+
+<div class="row">
+    <div class="col-md-7">
+        <div class="form-group">
+            <label class="control-label" for="CategoryId">دسته‌بندی</label>
+            @Html.DropDownListFor(model => model.CategoryId,
+                (IEnumerable<SelectListItem>)ViewBag.Categories,
+                new { @class = "form-control", id = "CategoryId" })
+            @Html.ValidationMessageFor(model => model.CategoryId, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="form-group">
+            <label class="control-label" for="Title">عنوان</label>
+            @Html.TextBoxFor(model => model.Title, new
+            {
+                @class = "form-control",
+                maxlength = "300",
+                autocomplete = "off",
+                placeholder = "عنوان محتوا را وارد کنید"
+            })
+            @Html.ValidationMessageFor(model => model.Title, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="js-description-fields">
+            <div class="form-group">
+                <label class="control-label" for="ShortDescription">توضیحات کوتاه</label>
+                @Html.TextAreaFor(model => model.ShortDescription, new
+                {
+                    @class = "form-control",
+                    rows = "4",
+                    maxlength = "1000",
+                    placeholder = "خلاصه‌ای کوتاه برای نمایش در کارت محتوا"
+                })
+                @Html.ValidationMessageFor(model => model.ShortDescription, "", new { @class = "text-danger" })
+                <small class="text-muted">حداکثر ۱۰۰۰ کاراکتر</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="form-group coaching-picture-box">
+            <label class="control-label" for="pictureFile">تصویر</label>
+            <input id="pictureFile" type="file" name="pictureFile" class="dropify"
+                   accept="image/*" data-height="245"
+                   data-default-file="@Model.PictureUrl" />
+            @Html.ValidationMessage("PictureId", new { @class = "text-danger" })
+            <small class="text-muted">تصویر اختیاری است؛ در صورت استفاده، تصویر افقی و کم‌حجم انتخاب کنید.</small>
+        </div>
+    </div>
+</div>
+
+<div class="row js-description-fields">
+    <div class="col-sm-12">
+        <div class="form-group">
+            <label class="control-label" for="LongDescription">توضیحات کامل</label>
+            @Html.EditorFor(model => model.LongDescription, new
+            {
+                htmlAttributes = new
+                {
+                    @codeprocess = "editor",
+                    @class = "form-control",
+                    autocomplete = "off"
+                }
+            })
+            @Html.ValidationMessageFor(model => model.LongDescription, "", new { @class = "text-danger" })
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info slider-help" style="display:none">
+    در دسته‌بندی «اسلایدر» فقط عنوان و تصویر ذخیره می‌شود.
+</div>
+
+<div class="form-actions">
+    <button type="submit" class="btn btn-success">
+        <i class="fa fa-check"></i>
+        ذخیره محتوا
+    </button>
+    <a href="@Url.Action("Index")" class="btn btn-default">انصراف</a>
+</div>
+

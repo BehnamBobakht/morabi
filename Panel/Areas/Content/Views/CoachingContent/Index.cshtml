@@ -1,0 +1,130 @@
+@model Panel.Areas.Content.Models.CoachingContentIndexModel
+@using System.Web.Mvc
+@using System.Collections.Generic
+@{
+    ViewBag.Title = "محتوا سایت کوچینگ";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    var totalPages = Math.Max(1, (int)Math.Ceiling(Model.TotalCount / (double)Model.PageSize));
+}
+
+@section Footer {
+    @Html.Action("TableScript", "Layout", new { area = "" })
+}
+
+@section Header {
+    <style>
+        .coaching-thumb { width: 92px; height: 58px; object-fit: cover; border-radius: 7px; border: 1px solid #e5e5e5; }
+        .coaching-title { font-weight: 700; color: #222; }
+        .coaching-summary { display: block; max-width: 420px; margin-top: 5px; color: #888; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .category-badge { display: inline-block; padding: 5px 10px; border-radius: 14px; background: #fff4e8; color: #d86815; white-space: nowrap; }
+        .coaching-actions { white-space: nowrap; }
+        .coaching-actions form { display: inline; }
+        @@media (max-width: 767px) {
+            .coaching-filter > div { margin-bottom: 10px; }
+            .coaching-summary { max-width: 210px; }
+        }
+    </style>
+}
+
+@if (TempData["CoachingContentSuccess"] != null)
+{
+    <div class="alert alert-success">@Html.Raw(TempData["CoachingContentSuccess"])</div>
+}
+@if (TempData["CoachingContentError"] != null)
+{
+    <div class="alert alert-danger">@Html.Raw(TempData["CoachingContentError"])</div>
+}
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="get" action="@Url.Action("Index")">
+    <div class="list_search row card-box m-0 coaching-filter">
+        <div class="form-group mb-0 col-md-5">
+            <label class="control-label" for="search">عنوان یا توضیحات</label>
+            <input id="search" name="search" class="form-control" value="@Model.Search"
+                   placeholder="جست‌وجوی محتوا" />
+        </div>
+        <div class="form-group mb-0 col-md-4">
+            <label class="control-label" for="categoryId">دسته‌بندی</label>
+            @Html.DropDownList("categoryId", (IEnumerable<SelectListItem>)ViewBag.Categories,
+                new { @class = "form-control" })
+        </div>
+        <div class="form-group mb-0 col-md-3">
+            <label class="control-label">&nbsp;</label>
+            <button type="submit" class="btn btn-success btn-block">
+                <i class="fa fa-search"></i> جست‌وجو
+            </button>
+        </div>
+    </div>
+</form>
+
+<div class="col-sm-12">
+    <div class="card-box table-responsive">
+        <a href="@Url.Action("Create")" class="icon circle-icon glyphicon glyphicon-plus"
+           data-toggle="tooltip" title="ثبت محتوای جدید"></a>
+
+        <table id="datatable-buttons" class="table table-striped table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>تصویر</th>
+                    <th>عنوان</th>
+                    <th>دسته‌بندی</th>
+                    <th>تاریخ ثبت</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Items.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">محتوایی پیدا نشد.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.ID</td>
+                            <td>@if (!string.IsNullOrWhiteSpace(item.PictureUrl)) { <img src="@item.PictureUrl" alt="@item.Title" class="coaching-thumb" /> } else { <span class="text-muted">بدون تصویر</span> }</td>
+                            <td>
+                                <span class="coaching-title">@item.Title</span>
+                                @if (!string.IsNullOrWhiteSpace(item.ShortDescription))
+                                {
+                                    <span class="coaching-summary">@item.ShortDescription</span>
+                                }
+                            </td>
+                            <td><span class="category-badge">@item.CategoryTitle</span></td>
+                            <td>@item.CreateDateTime.ToString("yyyy/MM/dd HH:mm")</td>
+                            <td class="coaching-actions">
+                                <a href="@Url.Action("Edit", new { id = item.ID })" class="btn btn-xs btn-info">ویرایش</a>
+                                @using (Html.BeginForm("Delete", "CoachingContent", new { area = "Content", id = item.ID }, FormMethod.Post,
+                                    new { onsubmit = "return confirm('این محتوا حذف شود؟');" }))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-xs btn-danger">حذف</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+        <div class="clearfix certificate-pagination">
+            <span class="pull-right">تعداد کل: @Model.TotalCount</span>
+            @if (totalPages > 1)
+            {
+                <ul class="pagination pull-left">
+                    @for (var p = 1; p <= totalPages; p++)
+                    {
+                        <li class="@(p == Model.PageIndex ? "active" : "")"><a href="@Url.Action("Index", new { search = Model.Search, categoryId = Model.CategoryId, page = p })">@p</a></li>
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+</div>
+

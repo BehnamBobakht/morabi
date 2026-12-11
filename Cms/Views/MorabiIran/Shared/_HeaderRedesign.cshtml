@@ -37,7 +37,12 @@
     document.addEventListener('DOMContentLoaded', function () {
         var toggles = document.querySelectorAll('.mr-menu-toggle');
         var menu = document.querySelector('.mr-mobile-nav');
-        if (menu) Array.prototype.forEach.call(toggles, function (toggle) { toggle.addEventListener('click', function () { menu.classList.toggle('open'); }); });
+        if (menu) Array.prototype.forEach.call(toggles, function (toggle) { toggle.addEventListener('click', function (event) { event.stopPropagation(); menu.classList.toggle('open'); }); });
+        document.addEventListener('click', function (event) {
+            if (!menu || !menu.classList.contains('open')) return;
+            if (menu.contains(event.target) || event.target.closest('.mr-menu-toggle')) return;
+            menu.classList.remove('open');
+        });
     });
 </script>
 <script src="/assets/@BaseWebsite.WebsiteLabel/js/header-search-v2.js?v=3" defer></script>

@@ -1,0 +1,26 @@
+@{
+    ViewBag.Title = "ورود با کد ملی";
+    var back = ViewBag.Back as string ?? "/learning";
+}
+<section class="auth-page container">
+    <div class="auth-card">
+        <div class="auth-brand">
+            <span>ورود بدون رمز عبور</span>
+            <h1>ورود با کد ملی</h1>
+            <p>شماره موبایل و کد ملی ثبت‌شده در حساب خود را وارد کنید.</p>
+        </div>
+        @using (Html.BeginForm("NationalCodeLogin", "Account", FormMethod.Post, null))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="back" value="@back" />
+            if (ViewBag.Error != null) { <div class="auth-error">@ViewBag.Error</div> }
+            <label for="mobile">شماره موبایل</label>
+            <input class="auth-input english-input" id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09xxxxxxxxx" required />
+            <label for="nationalCode">کد ملی</label>
+            <input class="auth-input english-input" id="nationalCode" name="nationalCode" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="کد ملی ۱۰ رقمی" required />
+            <label class="auth-remember"><input type="checkbox" name="remember" value="true" checked /> مرا به خاطر بسپار</label>
+            <button class="auth-submit" type="submit">ورود به حساب</button>
+        }
+        <p class="auth-switch"><a href="@Url.RouteUrl("MediaLogin",new{back=back})">ورود با رمز عبور</a> <span aria-hidden="true">|</span> <a href="@Url.RouteUrl("MediaForget")">فراموشی رمز عبور</a></p>
+    </div>
+</section>

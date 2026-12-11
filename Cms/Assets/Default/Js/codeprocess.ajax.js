@@ -1,6 +1,6 @@
 var viewModel = new (function () {
     this.NewsLetter = new (function () {
-        this.Phone = ko.observable();
+        this.Mobile = ko.observable();
         this.Email = ko.observable();
     })();
     this.ContactUs = new (function () {
@@ -630,7 +630,10 @@ function doWebsiteFormSubmit(request, btn, callback) {
 function doAccountEdit(request, btn, callback) {
     var QuestionRegisterValue = [];
     var iscom = true;
-    var langValues = $("[lang-value]");
+    var profileModal = $(btn).closest("#edit_profile_modal");
+    var langValues = profileModal.length > 0
+        ? profileModal.find("[lang-value]")
+        : $("[lang-value]");
     if (langValues.length > 0) {
         for (var i = 0; i < langValues.length; i++) {
            
@@ -659,11 +662,51 @@ function doAccountEdit(request, btn, callback) {
         }
     }
     if (iscom == true) {
-        console.log(QuestionRegisterValue);
         viewModel.Account.QuestionRegisterValue(QuestionRegisterValue);
         request.url = request.url + codeprocess.api.account.name;
         request.type = apirequest.type.Put;
-        request.data = ko.toJSON(viewModel.Account);
+        if (profileModal.length > 0) {
+            // Send only profile fields. Serializing the complete site ViewModel makes this
+            // request unnecessarily large and can include unrelated page question fields.
+            request.data = ko.toJSON({
+                FaBirthDay: viewModel.Account.FaBirthDay,
+                FullName: viewModel.Account.FullName,
+                LatName: viewModel.Account.LatName,
+                FullNameEn: viewModel.Account.FullNameEn,
+                LatNameEn: viewModel.Account.LatNameEn,
+                Email: viewModel.Account.Email,
+                Phone: viewModel.Account.Phone,
+                NationalCode: viewModel.Account.NationalCode,
+                Address: viewModel.Account.Address,
+                CardNumber: viewModel.Account.CardNumber,
+                StateId: viewModel.Account.StateId,
+                CityId: viewModel.Account.CityId,
+                CountryId: viewModel.Account.CountryId,
+                PictureId: viewModel.Account.PictureId,
+                NationalPictureId: viewModel.Account.NationalPictureId,
+                PassportPictureId: viewModel.Account.PassportPictureId,
+                InsurancePictureId: viewModel.Account.InsurancePictureId,
+                EduactionPictureId: viewModel.Account.EduactionPictureId,
+                ShenasnamehPictureId: viewModel.Account.ShenasnamehPictureId,
+                Coaching2PictureId: viewModel.Account.Coaching2PictureId,
+                Coaching3PictureId: viewModel.Account.Coaching3PictureId,
+                FatherName: viewModel.Account.FatherName,
+                FatherNameEn: viewModel.Account.FatherNameEn,
+                ZipCode: viewModel.Account.ZipCode,
+                QuestionAnswer: viewModel.Account.QuestionAnswer,
+                QuestionRegisterValue: QuestionRegisterValue
+            });
+        } else {
+            request.data = ko.toJSON(viewModel.Account);
+        }
+
+        var $submitButton = $(btn);
+        $submitButton.prop("disabled", true).addClass("profile-save-pending");
+        var originalComplete = request.complete;
+        request.complete = function () {
+            if (typeof originalComplete === "function") originalComplete.apply(this, arguments);
+            $submitButton.prop("disabled", false).removeClass("profile-save-pending");
+        };
         request.success = function (result) {
             if (doApiCallBack(result, callback) === true) {
                 updateViewModelAccount(result);
@@ -1333,8 +1376,12 @@ function updateViewModelAccount(result) {
     viewModel.Account.CompanyNo(entity.CompanyNo);
     viewModel.Account.Email(entity.Email);
     viewModel.Account.FullName(entity.FullName);
+    viewModel.Account.FullNameEn(entity.FullNameEn);
     viewModel.Account.LatName(entity.LatName);
     viewModel.Account.LatNameEn(entity.LatNameEn);
+    viewModel.Account.FatherName(entity.FatherName);
+    viewModel.Account.FatherNameEn(entity.FatherNameEn);
+    viewModel.Account.ZipCode(entity.ZipCode);
 
     viewModel.Account.Job(entity.Job);
     viewModel.Account.Mobile(entity.Mobile);
@@ -1392,7 +1439,44 @@ function updateViewModelShopReseller(result) {
     }
 }
 function doAddAddress(request, btn, callback) {
-    debugger
+    var $button = $(btn);
+    var $modal = $button.closest(".modal-add-address");
+    var $error = $modal.find(".address-form-error");
+    var item = viewModel.Account.Addresses.Item;
+    var valueOf = function (observable) {
+        return typeof observable === "function" ? observable() : observable;
+    };
+    var englishDigits = function (value) {
+        return String(value || "")
+            .replace(/[۰-۹]/g, function (digit) { return "۰۱۲۳۴۵۶۷۸۹".indexOf(digit); })
+            .replace(/[٠-٩]/g, function (digit) { return "٠١٢٣٤٥٦٧٨٩".indexOf(digit); });
+    };
+    var nameFamily = $.trim(valueOf(item.NameFamily) || "");
+    var mobile = englishDigits(valueOf(item.Mobile)).replace(/\s/g, "");
+    var postalCode = englishDigits(valueOf(item.PostalCode)).replace(/\s/g, "");
+    var addressValue = $.trim(valueOf(item.AddressValue) || "");
+    var stateId = parseInt(valueOf(item.StateId) || 0, 10);
+    var cityId = parseInt(valueOf(item.CityId) || 0, 10);
+    var countryId = parseInt(valueOf(item.CountryId) || 118, 10);
+    var errors = [];
+
+    $error.addClass("d-none").empty();
+    $modal.find(".address-field-invalid").removeClass("address-field-invalid");
+    if (!nameFamily) errors.push("نام و نام خانوادگی دریافت‌کننده را وارد کنید.");
+    if (!/^09\d{9}$/.test(mobile)) errors.push("شماره موبایل را به‌صورت ۱۱ رقمی و با 09 وارد کنید.");
+    if (postalCode && !/^\d{10}$/.test(postalCode)) errors.push("کد پستی باید ۱۰ رقم باشد.");
+    if (!stateId) errors.push("استان را انتخاب کنید.");
+    if (!cityId) errors.push("شهر را انتخاب کنید.");
+    if (!addressValue) errors.push("نشانی دریافت‌کننده را وارد کنید.");
+
+    if (errors.length) {
+        request.beforeSend = function () { return false; };
+        $error.html(errors.join("<br>")).removeClass("d-none");
+        $modal.find(".modal-body").scrollTop(0);
+        createMessage("error", errors[0]);
+        return false;
+    }
+
     if (viewModel.Account.Addresses.Item.ID() == 0) {
         request.type = apirequest.type.Post;
     } else {
@@ -1400,10 +1484,33 @@ function doAddAddress(request, btn, callback) {
     }
     request.url = request.url + codeprocess.api.address.name + "?returnAddresses=false";
     request.data = ko.toJSON(viewModel.Account.Addresses.Item);
+    $button.prop("disabled", true).addClass("address-save-pending");
+    request.complete = function () {
+        ajaxUpdateOff();
+        $button.prop("disabled", false).removeClass("address-save-pending");
+    };
+    request.error = function () {
+        var message = "ثبت آدرس انجام نشد. اتصال اینترنت را بررسی و دوباره تلاش کنید.";
+        $error.text(message).removeClass("d-none");
+        $modal.find(".modal-body").scrollTop(0);
+        createMessage("error", message);
+    };
     request.success = function (result) {
-        if (doApiCallBack(result, callback) === true) {
-            UpdateLocation();
+        var isCartAddressPage = window.location.pathname.toLowerCase().replace(/\/$/, "") === "/cart/address";
+        if (doApiCallBack(result, isCartAddressPage ? undefined : callback) === true) {
+            if (isCartAddressPage && result.Value && result.Value.Id) {
+                var newAddressId = result.Value.Id;
+                viewModel.Basket.Address.AddressId(newAddressId);
+                $modal.modal("hide");
+                doSetLocation(countryId, cityId, stateId, newAddressId);
+            } else if (!isCartAddressPage) {
+                UpdateLocation();
+            }
             clearViewModelAccountAddressItem();
+        } else {
+            var message = result.Message || "اطلاعات آدرس صحیح نیست.";
+            $error.text(message).removeClass("d-none");
+            $modal.find(".modal-body").scrollTop(0);
         }
     };
 }

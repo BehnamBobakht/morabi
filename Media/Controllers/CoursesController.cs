@@ -19,6 +19,21 @@ namespace Media.Controllers
             return RedirectToAction("Index", "Learning");
         }
 
+        public ActionResult ShortWatch(int sessionId)
+        {
+            int productId;
+            using (var cn = MediaDatabase.Open())
+            using (var cmd = new SqlCommand("SELECT ProductId FROM dbo.CourseVideoSession WHERE ID=@ID AND Active=1", cn))
+            {
+                cmd.Parameters.Add("@ID", SqlDbType.Int).Value = sessionId;
+                var value = cmd.ExecuteScalar();
+                if (value == null || value == DBNull.Value) return HttpNotFound();
+                productId = Convert.ToInt32(value);
+            }
+
+            return Watch(productId, sessionId);
+        }
+
         public ActionResult Watch(int id, int? sessionId)
         {
             var ownsCourse = Owns(id);
@@ -30,14 +45,16 @@ namespace Media.Controllers
                 : sessions.FirstOrDefault(x => !x.IsLocked);
 
             if (current == null) return HttpNotFound();
-            if (current.IsLocked) return new HttpStatusCodeResult(HttpStatusCode.Forbidden);
-            return View(new MediaWatchViewModel
+            if (!sessionId.HasValue)
+                return RedirectToRoute("CourseWatchShort", new { sessionId = current.ID });
+            return View("Watch", new MediaWatchViewModel
             {
                 OwnerId = id,
                 OwnerTitle = CourseName(id),
+                OwnerImageUrl = CourseImage(id),
                 Current = current,
                 Sessions = sessions,
-                StreamUrl = Url.Action("Stream", new { id = current.ID }),
+                StreamUrl = current.IsLocked ? null : Url.Action("Stream", new { id = current.ID }),
                 ProgressUrl = Url.Action("Progress"),
                 OwnsCourse = ownsCourse
             });
@@ -97,6 +114,20 @@ namespace Media.Controllers
         {
             using (var cn = MediaDatabase.Open())
             using (var cmd = new SqlCommand("SELECT Name FROM dbo.Product WHERE ID=@ID", cn))
+            {
+                cmd.Parameters.Add("@ID", SqlDbType.Int).Value = id;
+                return Convert.ToString(cmd.ExecuteScalar());
+            }
+        }
+
+        private string CourseImage(int id)
+        {
+            const string sql = @"SELECT REPLACE(pic.Url,'SYSTEM_TYPE_PANEL','/panel')
+                FROM dbo.Product p
+                LEFT JOIN dbo.Picture pic ON pic.ID=p.PictureId
+                WHERE p.ID=@ID";
+            using (var cn = MediaDatabase.Open())
+            using (var cmd = new SqlCommand(sql, cn))
             {
                 cmd.Parameters.Add("@ID", SqlDbType.Int).Value = id;
                 return Convert.ToString(cmd.ExecuteScalar());

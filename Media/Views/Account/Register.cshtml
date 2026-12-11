@@ -6,9 +6,9 @@
 <section class="auth-page container">
     <div class="auth-card auth-register-card">
         <div class="auth-brand">
-            <span>عضویت در رسانه مربی ایران</span>
-            <h1>ساخت حساب کاربری</h1>
-            <p>این حساب در سایت اصلی و بخش آموزش قابل استفاده است.</p>
+            <span class="auth-eyebrow">عضویت در رسانه مربی ایران</span>
+            <h1 class="auth-heading">ساخت حساب کاربری</h1>
+            <p class="auth-lead">ثبت‌نام ویژه افرادی است که برای نخستین‌بار وارد مربی ایران می‌شوند. اگر قبلاً حساب ساخته‌اید، از بخش ورود وارد پروفایل خود شوید.</p>
         </div>
         @using (Html.BeginForm("Register", "Account", FormMethod.Post, null))
         {
@@ -18,8 +18,8 @@
             <div class="auth-grid">
                 <div><label for="FullName">نام</label>@Html.TextBoxFor(x => x.FullName, new { @class = "auth-input", autocomplete = "given-name", required = "required", placeholder = "نام فارسی" })</div>
                 <div><label for="LatName">نام خانوادگی</label>@Html.TextBoxFor(x => x.LatName, new { @class = "auth-input", autocomplete = "family-name", required = "required", placeholder = "نام خانوادگی فارسی" })</div>
-                <div><label for="FullNameEn">نام انگلیسی</label>@Html.TextBoxFor(x => x.FullNameEn, new { @class = "auth-input english-input", autocomplete = "given-name", required = "required", dir = "ltr", pattern = "[A-Za-z][A-Za-z .'-]*", title = "نام را فقط با حروف انگلیسی وارد کنید", placeholder = "First name" })</div>
-                <div><label for="LatNameEn">نام خانوادگی انگلیسی</label>@Html.TextBoxFor(x => x.LatNameEn, new { @class = "auth-input english-input", autocomplete = "family-name", required = "required", dir = "ltr", pattern = "[A-Za-z][A-Za-z .'-]*", title = "نام خانوادگی را فقط با حروف انگلیسی وارد کنید", placeholder = "Last name" })</div>
+                <div><label for="FullNameEn">نام انگلیسی(بصورت دقیق و صحیح وارد کنید)</label>@Html.TextBoxFor(x => x.FullNameEn, new { @class = "auth-input english-input", autocomplete = "given-name", required = "required", dir = "ltr", pattern = "[A-Za-z][A-Za-z .'-]*", title = "نام را فقط با حروف انگلیسی وارد کنید", placeholder = "First name" })</div>
+                <div><label for="LatNameEn">نام خانوادگی انگلیسی(بصورت دقیق و صحیح وارد کنید)</label>@Html.TextBoxFor(x => x.LatNameEn, new { @class = "auth-input english-input", autocomplete = "family-name", required = "required", dir = "ltr", pattern = "[A-Za-z][A-Za-z .'-]*", title = "نام خانوادگی را فقط با حروف انگلیسی وارد کنید", placeholder = "Last name" })</div>
             </div>
             <label for="Mobile">شماره موبایل</label>
             @Html.TextBoxFor(x => x.Mobile, new { @class = "auth-input", autocomplete = "tel", inputmode = "numeric", required = "required", dir = "ltr", placeholder = "09xxxxxxxxx" })
@@ -31,8 +31,8 @@
                 <div><label for="Password">رمز عبور</label>@Html.PasswordFor(x => x.Password, new { @class = "auth-input", autocomplete = "new-password", required = "required" })</div>
                 <div><label for="confirmPassword">تکرار رمز عبور</label><input class="auth-input" id="confirmPassword" type="password" name="confirmPassword" autocomplete="new-password" required /></div>
             </div>
-            <button class="auth-submit" type="submit">ثبت‌نام و ورود</button>
+            <button class="auth-submit" type="submit">ثبت ‌نام و ورود</button>
         }
-        <p class="auth-switch">قبلاً ثبت‌نام کرده‌اید؟ <a href="@Url.Action("Login", new { back = back })">وارد شوید</a> <span aria-hidden="true">|</span> <a href="@Url.RouteUrl("MediaForget")">فراموشی رمز عبور</a></p>
+        <p class="auth-switch">قبلاً ثبت‌ نام کرده‌اید؟ <a href="@Url.Action("Login", new { back = back })">وارد شوید</a> <span aria-hidden="true">|</span> <a href="@Url.RouteUrl("MediaNationalCodeLogin",new{back=back})">ورود با کد ملی</a> <span aria-hidden="true">|</span> <a href="@Url.RouteUrl("MediaForget")">فراموشی رمز عبور</a></p>
     </div>
 </section>

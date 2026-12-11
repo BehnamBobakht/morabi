@@ -1,15 +1,32 @@
 ﻿@using System
 @using System.Linq
 @model IEnumerable<Media.Models.MediaCardViewModel>
-@{ ViewBag.Title = "ویدئوهای خصوصی من"; }
+@{
+    ViewBag.Title = "ویدئوهای خصوصی من";
+    var collections = Model.ToList();
+    var collectionCount = collections.Count;
+    var sessionCount = collections.Sum(x => x.SessionCount);
+    var completedCount = collections.Sum(x => x.CompletedCount);
+}
 
+<section class="container learning-overview-hero private-overview-hero" aria-labelledby="private-overview-title">
+    <div class="learning-overview-content">
+        <span class="learning-overview-kicker">رسانه اختصاصی مربی ایران</span>
+        <h1 id="private-overview-title">ویدئوهای خصوصی و اختصاصی شما</h1>
+        <p class="learning-overview-lead">دسترسی ویژه به مجموعه‌های ویدیویی، کلاس‌ها و محتوای تخصصی که برای حساب شما فعال شده‌اند</p>
+        <p class="learning-overview-subjects">همه جلسات اختصاصی شما در یک محیط منظم، امن و حرفه‌ای همراه با ثبت وضعیت مشاهده و ادامه تماشا در دسترس هستند.</p>
+        <div class="learning-overview-stats" aria-label="آمار ویدئوهای خصوصی">
+            <div class="learning-stat total"><span>مجموعه‌های فعال برای شما</span><strong>@collectionCount</strong></div>
+            <div class="learning-stat active"><span>کل جلسات اختصاصی</span><strong>@sessionCount</strong></div>
+            <div class="learning-stat inactive private-completed"><span>جلسات مشاهده‌شده</span><strong>@completedCount</strong></div>
+        </div>
+    </div>
+</section>
 
-@Html.Action("Search", "Banner", new { bacategory = "VideoBanner", baSize = 1, baviewName = "_VideoBanner" })
-@Html.Action("Search", "Banner", new { bacategory = "VideoBannerMobile", baSize = 1, baviewName = "_VideoBannerMobile" })
 <section class="container course-section">
     <div class="section-heading"><h1>مجموعه‌های اختصاصی من</h1></div>
     <div class="course-grid private-course-grid">
-        @foreach (var item in Model)
+        @foreach (var item in collections)
         {
             <article class="course-card progress-course-card">
                 <a class="course-image" href="@Url.Action("Watch", "MyVideos", new { id = item.ID })">
@@ -23,7 +40,7 @@
                 </div>
             </article>
         }
-        @if (!Model.Any())
+        @if (!collections.Any())
         {
             <div class="empty-state">موردی برای نمایش وجود ندارد.</div>
         }

@@ -737,6 +737,10 @@
     <Compile Include="Controllers\Api\PaymentController.cs" />
     <Compile Include="Controllers\Api\PostSearchController.cs" />
     <Compile Include="Controllers\Api\PostController.cs" />
+    <Compile Include="Controllers\Api\CertificateController.cs" />
+    <Compile Include="Controllers\Api\CoachingContentController.cs" />
+    <Compile Include="Controllers\Api\CoachingApiSecurity.cs" />
+    <Compile Include="Controllers\Api\PublicContentApiModels.cs" />
     <Compile Include="Controllers\Api\ProductCommentController.cs" />
     <Compile Include="Controllers\Api\ProductEmallsController.cs" />
     <Compile Include="Controllers\Api\SearchController.cs" />
@@ -948,6 +952,7 @@
     <Content Include="Views\MorabiIran\Account\GiftCard.cshtml" />
     <Content Include="Views\MorabiIran\Account\History.cshtml" />
     <Content Include="Views\MorabiIran\Account\Login.cshtml" />
+    <Content Include="Views\MorabiIran\Account\NationalCodeLogin.cshtml" />
     <Content Include="Views\MorabiIran\Account\LoginPartial.cshtml" />
     <Content Include="Views\MorabiIran\Account\Order.cshtml" />
     <Content Include="Views\MorabiIran\Account\PrintAccountOrder.cshtml" />

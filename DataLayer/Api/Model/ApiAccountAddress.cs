@@ -74,7 +74,9 @@ namespace DataLayer.Api.Model
                 List<AccountAddress> list = _context.AccountAddress.GetAllByAccount(accountId);
                 return CreateSuccessResult(list.ToApi());
             }
-            return CreateSuccessResult();
+            // Return the generated id so the cart can immediately select the
+            // address that has just been created.
+            return CreateSuccessResult(new { Id = address.ID });
 
 
         }

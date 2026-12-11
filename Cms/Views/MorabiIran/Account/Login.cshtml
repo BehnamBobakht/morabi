@@ -36,7 +36,9 @@
                         <h1>@Resource.Lang.SignIn</h1>
                     </div>
                     <div class="login-register-text">
-                        @Html.Action("Search", "Banner", new { bacategory = "LoginBanner2", baviewName = "_LoginText", baSize = 1 })
+                        <p class="alert alert-warning">درصورتی که قبلا در سایت مربی ایران ثبت نام کرده اید شماره موبایل و‌ پسورد خود را وارد کنید</p>
+                        <p class="alert alert-warning">درصورتی که برای اولین بار وارد سایت می شوید از طریق دکمه ثبت نام تشکیل پروفایل بدهید.</p>
+                        <p class="alert alert-warning">چنانچه پنل کاربری داشته اید ولی رمز خود را فراموش کرده اید از دکمه فراموشی رمز عبور استفاده کنید</p>
                     </div>
                     <div class="form_page_content mt-3">
                         <div class="form_box">
@@ -81,6 +83,8 @@
                                         </label>
                                     </div>
                                     <a href="@Url.Action("Forget","Account",new {back= ViewBag.back})" class="recoverPass_btn">@Resource.Lang.RecoveryPassword</a>
+
+                                    <a href="@Url.RouteUrl("NationalCodeLogin",new {back= ViewBag.back})" class="recoverPass_btn">ورود با کد ملی</a>
 
 
                                 </div>

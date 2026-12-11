@@ -632,6 +632,46 @@ namespace Cms.Controllers
         }
 
         [HttpGet]
+        public ActionResult NationalCodeLogin(string back = "/")
+        {
+            if (_context.Account.GetCurrentAccount() != null)
+                return Redirect(Url.IsLocalUrl(back) ? back : "/");
+            ViewBag.back = back;
+            return PartialView(BaseController.GetView(this));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NationalCodeLogin(string mobile, string nationalCode, bool remember = true, string back = "/")
+        {
+            ViewBag.back = back;
+            mobile = (mobile ?? string.Empty).GetEnglish().Trim();
+            nationalCode = (nationalCode ?? string.Empty).GetEnglish().Trim();
+            if (mobile.Length != 11 || !mobile.All(char.IsDigit) || nationalCode.Length != 10 || !nationalCode.All(char.IsDigit))
+            {
+                ViewBag.Error = "شماره موبایل یا کد ملی صحیح نیست.";
+                return PartialView(BaseController.GetView(this));
+            }
+
+            var account = _context.Account.FirstOrDefault(x => !x.Deleted && x.Mobile == mobile && x.NationalCode == nationalCode);
+            if (account == null)
+            {
+                ViewBag.Error = "شماره موبایل و کد ملی با اطلاعات حساب مطابقت ندارد.";
+                return PartialView(BaseController.GetView(this));
+            }
+
+            var accountVm = new ViewAccount(account);
+            _context.Account.SetCurrentAccountByNationalCode(accountVm, remember);
+            var currentCartAccount = BaseCart.GetCurrentCartAccount();
+            currentCartAccount.UpdateType = CartUpdateType.SetAccountId;
+            currentCartAccount.AccountId = accountVm.Id;
+            var cart = BaseCart.MergCart(_context, currentCartAccount);
+            if (cart != null && cart.Model != null)
+                BaseCookie.SetCookie(CookieName.CardCookie.ToString(), cart.Model.SyncCode, 5);
+            return Redirect(Url.IsLocalUrl(back) ? back : "/");
+        }
+
+        [HttpGet]
         public ActionResult NewAddress(string back = "/login")
         {
             _context.Account.Logout();
@@ -716,6 +756,7 @@ namespace Cms.Controllers
             if (_context.Account.GetCurrentAccount() == null)
             {
                 ViewBag.back = back;
+                LoadStates(null);
                 return PartialView(BaseController.GetView(this));
             }
             if (back == null)
@@ -724,9 +765,11 @@ namespace Cms.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Register(Account account, string ConfirmPassword = null, string Captcha = null, FormCollection form = null, string back = "/")
         {
             ViewBag.back = back;
+            LoadStates(account == null ? null : account.StateId);
             string gRecaptchaResponse = form["g-recaptcha-response"];
             if (Recaptcha.Check(gRecaptchaResponse) == false)
                 ViewBag.Message = BaseMessage.GetMessage(Enum_MessageType.ERROR, Enum_Message.INVALID_RECAPTCHA);
@@ -738,11 +781,14 @@ namespace Cms.Controllers
                 if (System.Web.HttpContext.Current.Session["Captcha"] != null && Captcha != System.Web.HttpContext.Current.Session["Captcha"].ToString())
                     ViewBag.Message = BaseMessage.GetMessage(Enum_Message.CHECK_ACCOUNT_CAPTCHA);
 
+                // Post_DoRegister hashes account.Password in-place. Keep the submitted password
+                // for the authentication cookie, otherwise the next request hashes it again.
+                string loginPassword = account == null ? null : account.Password;
                 ApiResult result = ApiAccount.Post_DoRegister(_context, account, true, ConfirmPassword);
                 if (result.Code == ApiResult.ResponseCode.Success)
                 {
-                    ViewAccount entity = new ViewAccount(account);
-                    _context.Account.SetCurrentAccount(entity, account.Password, true);
+                    ViewAccount entity = result.Value as ViewAccount ?? new ViewAccount(account);
+                    _context.Account.SetCurrentAccount(entity, loginPassword, true);
                     var currentCartAccount = BaseCart.GetCurrentCartAccount();
                     currentCartAccount.UpdateType = CartUpdateType.SetAccountId;
                     currentCartAccount.AccountId = account.ID;
@@ -757,6 +803,12 @@ namespace Cms.Controllers
                     ViewBag.Message = BaseMessage.GetMessage(Enum_MessageType.ERROR, result.Message);
             }
             return PartialView(BaseController.GetView(this), account);
+        }
+
+        private void LoadStates(int? selectedStateId)
+        {
+            var states = _context.State.GetAll().OrderBy(x => x.Name).ToList();
+            ViewBag.States = new SelectList(states, "ID", "Name", selectedStateId);
         }
         [HttpPost]
         public new ActionResult Profile(Account updateAccount, string faBirthDay = null)

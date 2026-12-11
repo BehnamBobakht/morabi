@@ -1,0 +1,219 @@
+@model Panel.Areas.Store.Models.CertificateIndexModel
+@using System.Linq
+@{
+    ViewBag.Title = "مدیریت گواهینامه‌ها";
+    Layout = "~/Views/Shared/Layout.cshtml";
+    var totalPages = Math.Max(1, (int)Math.Ceiling(Model.TotalCount / (double)Model.PageSize));
+    var products = Model.Products.ToList();
+}
+
+<div class="col-sm-12 certificate-admin" dir="rtl">
+    @if (TempData["CertificateSuccess"] != null)
+    {
+        <div class="alert alert-success">@TempData["CertificateSuccess"]</div>
+    }
+    @if (TempData["CertificateError"] != null)
+    {
+        <div class="alert alert-danger">@Html.Raw(TempData["CertificateError"])</div>
+    }
+
+    <div class="card-box certificate-hero">
+        <div>
+            <span class="certificate-kicker">CERTIFICATE MANAGEMENT</span>
+            <h2>مدیریت گواهینامه‌ها</h2>
+            <p>ثبت تکی، ایجاد برای کاربران انتخابی و صدور گروهی برای خریداران یک دوره</p>
+        </div>
+        <div class="certificate-total"><strong>@Model.TotalCount</strong><span>گواهینامه ثبت‌شده</span></div>
+    </div>
+
+    <div class="card-box certificate-create-box">
+        <ul class="nav nav-tabs certificate-tabs" role="tablist">
+            <li class="active"><a href="#certificate-manual" data-toggle="tab">ثبت تکی دستی</a></li>
+            <li><a href="#certificate-users" data-toggle="tab">انتخاب چند کاربر</a></li>
+            <li><a href="#certificate-course" data-toggle="tab">خریداران یک دوره</a></li>
+        </ul>
+
+        <div class="tab-content certificate-tab-content">
+            <div class="tab-pane active" id="certificate-manual">
+                <form method="post" action="@Url.Action("CreateManual")" enctype="multipart/form-data" class="certificate-form">
+                    @Html.AntiForgeryToken()
+                    <div class="certificate-section-title"><b>ثبت مستقیم اطلاعات یک گواهینامه</b><span>در این حالت اطلاعات فرد و کد گواهی را می‌توانید دستی وارد کنید.</span></div>
+                    <div class="row">
+                        <div class="form-group col-md-4"><label>نام انگلیسی *</label><input class="form-control ltr-input" name="EnglishFirstName" maxlength="100" required placeholder="First name" /></div>
+                        <div class="form-group col-md-4"><label>نام خانوادگی انگلیسی *</label><input class="form-control ltr-input" name="EnglishLastName" maxlength="100" required placeholder="Last name" /></div>
+                        <div class="form-group col-md-4"><label>تصویر پرسنلی (اختیاری)</label><input class="form-control certificate-file" type="file" name="personalPictureFile" accept="image/*" /></div>
+                        <div class="form-group col-md-6"><label>عنوان گواهینامه *</label><input class="form-control" name="CertificateTitle" maxlength="300" required /></div>
+                        <div class="form-group col-md-3"><label>تاریخ گواهینامه *</label><input class="form-control ltr-input" type="date" name="CertificateDate" required /></div>
+                        <div class="form-group col-md-3">
+                            <label>دوره مرتبط (اختیاری)</label>
+                            <select class="form-control selectpicker" name="ProductId" data-live-search="true" title="بدون دوره مرتبط">
+                                <option value="">بدون دوره مرتبط</option>
+                                @foreach (var product in products) { <option value="@product.Value">@product.Text</option> }
+                            </select>
+                        </div>
+                        <div class="form-group col-md-6 certificate-code-box">
+                            <label>کد گواهی</label>
+                            <input class="form-control ltr-input" id="manual-certificate-code" name="CertificateCode" maxlength="10" pattern="[A-Za-z0-9]{10}" placeholder="مثال: A7K29M4P8Q" disabled />
+                            <small>دقیقاً ۱۰ کاراکتر، ترکیبی از حروف انگلیسی و اعداد</small>
+                        </div>
+                        <div class="form-group col-md-3 certificate-auto-code">
+                            <label><input type="checkbox" id="manual-auto-code" name="AutoGenerateCode" value="true" checked /> تولید خودکار کد یکتا</label>
+                        </div>
+                        <div class="form-group col-md-3 certificate-submit-wrap"><button class="btn btn-primary btn-block" type="submit">ثبت گواهینامه</button></div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tab-pane" id="certificate-users">
+                <form method="post" action="@Url.Action("CreateForSelected")" id="selected-users-form" class="certificate-form">
+                    @Html.AntiForgeryToken()
+                    <div class="certificate-section-title"><b>ایجاد گواهینامه برای کاربران انتخابی</b><span>۲۰ کاربر آخر ابتدا نمایش داده می‌شوند؛ بر اساس نام یا موبایل جست‌وجو و چند نفر را انتخاب کنید.</span></div>
+                    <div class="row">
+                        <div class="form-group col-md-5"><label>عنوان گواهینامه *</label><input class="form-control" name="CertificateTitle" maxlength="300" required /></div>
+                        <div class="form-group col-md-3"><label>تاریخ گواهینامه *</label><input class="form-control ltr-input" type="date" name="CertificateDate" required /></div>
+                        <div class="form-group col-md-4"><label>جست‌وجوی زنده کاربر</label><input class="form-control" type="search" id="certificate-user-search" placeholder="نام، نام خانوادگی یا شماره تماس" autocomplete="off" /></div>
+                    </div>
+                    <div id="selected-user-inputs"></div>
+                    <div class="selected-users-bar"><span>کاربران انتخاب‌شده:</span><div id="selected-user-chips"><em>هنوز کاربری انتخاب نشده است.</em></div></div>
+                    <div class="certificate-user-results" id="certificate-user-results"><div class="certificate-loading">در حال دریافت کاربران...</div></div>
+                    <div class="certificate-actions"><button class="btn btn-primary" type="submit" id="create-selected-certificates" disabled>ایجاد خودکار برای کاربران انتخاب‌شده</button></div>
+                </form>
+            </div>
+
+            <div class="tab-pane" id="certificate-course">
+                <form method="post" action="@Url.Action("CreateForCourse")" class="certificate-form">
+                    @Html.AntiForgeryToken()
+                    <div class="certificate-section-title"><b>صدور گروهی برای خریداران دوره</b><span>تمام کاربرانی که سفارش موفق این دوره را دارند انتخاب و برای هر نفر یک کد یکتای جداگانه ساخته می‌شود.</span></div>
+                    <div class="row">
+                        <div class="form-group col-md-5">
+                            <label>دوره *</label>
+                            <select class="form-control selectpicker" name="ProductId" data-live-search="true" required title="انتخاب دوره">
+                                <option value="">انتخاب دوره</option>
+                                @foreach (var product in products) { <option value="@product.Value">@product.Text</option> }
+                            </select>
+                        </div>
+                        <div class="form-group col-md-4"><label>عنوان گواهینامه *</label><input class="form-control" name="CertificateTitle" maxlength="300" required /></div>
+                        <div class="form-group col-md-3"><label>تاریخ گواهینامه *</label><input class="form-control ltr-input" type="date" name="CertificateDate" required /></div>
+                    </div>
+                    <div class="certificate-warning"><i class="fa fa-info-circle"></i> کاربران فاقد نام انگلیسی کامل یا تصویر پرسنلی ایجاد نمی‌شوند و در گزارش نتیجه اعلام خواهند شد.</div>
+                    <div class="certificate-actions"><button class="btn btn-primary" type="submit" onclick="return confirm('برای تمام خریداران موفق این دوره گواهینامه ایجاد شود؟')">ایجاد خودکار برای خریداران دوره</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-box certificate-list-box">
+        <div class="certificate-list-head"><h3>فهرست گواهینامه‌ها</h3></div>
+        <form method="get" action="@Url.Action("Index")" class="row certificate-filter">
+            <div class="form-group col-md-5"><label>جست‌وجو</label><input class="form-control" name="search" value="@Model.Search" placeholder="کد، عنوان، نام انگلیسی یا موبایل" /></div>
+            <div class="form-group col-md-5"><label>دوره</label><select class="form-control selectpicker" name="productId" data-live-search="true"><option value="">همه دوره‌ها</option>@foreach (var product in products) { <option value="@product.Value" selected="@(Model.ProductId.HasValue && Model.ProductId.ToString() == product.Value ? "selected" : null)">@product.Text</option> }</select></div>
+            <div class="form-group col-md-2"><label>&nbsp;</label><button class="btn btn-success btn-block">نمایش</button></div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered certificate-table">
+                <thead><tr><th>تصویر</th><th>نام انگلیسی</th><th>گواهینامه</th><th>کد</th><th>تاریخ</th><th>دوره</th><th>روش ثبت</th><th>عملیات</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.Certificates)
+                    {
+                        var modeTitle = item.CreationMode == 1 ? "تکی دستی" : item.CreationMode == 2 ? "کاربران انتخابی" : "خریداران دوره";
+                        <tr>
+                            <td>@if (!string.IsNullOrWhiteSpace(item.PersonalPictureUrl)) { <img class="certificate-avatar" src="@Url.Content(item.PersonalPictureUrl)" alt="@item.EnglishFirstName @item.EnglishLastName" /> }</td>
+                            <td><b class="certificate-en-name">@item.EnglishFirstName @item.EnglishLastName</b>@if (!string.IsNullOrWhiteSpace(item.Mobile)) { <small class="certificate-mobile">@item.Mobile</small> }</td>
+                            <td>@item.CertificateTitle</td>
+                            <td><code class="certificate-code">@item.CertificateCode</code></td>
+                            <td>@item.CertificateDate.ToString("yyyy/MM/dd")</td>
+                            <td>@(string.IsNullOrWhiteSpace(item.ProductName) ? "—" : item.ProductName)</td>
+                            <td><span class="label label-default">@modeTitle</span></td>
+                            <td><form method="post" action="@Url.Action("Delete")" class="certificate-delete-form">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.ID" /><button class="btn btn-danger btn-xs" onclick="return confirm('این گواهینامه حذف شود؟')">حذف</button></form></td>
+                        </tr>
+                    }
+                    @if (!Model.Certificates.Any()) { <tr><td colspan="8" class="text-center text-muted">هنوز گواهینامه‌ای ثبت نشده است.</td></tr> }
+                </tbody>
+            </table>
+        </div>
+        <div class="clearfix certificate-pagination"><span class="pull-right">تعداد کل: @Model.TotalCount</span>@if (totalPages > 1) { <ul class="pagination pull-left">@for (var p = 1; p <= totalPages; p++) { <li class="@(p == Model.PageIndex ? "active" : "")"><a href="@Url.Action("Index", new { search = Model.Search, productId = Model.ProductId, page = p })">@p</a></li> }</ul> }</div>
+    </div>
+</div>
+
+@section Header {
+    <link rel="stylesheet" href="@Url.Content("~/Assets/css/bootstrap-select.css")" />
+    <style>
+        .certificate-admin{font-family:Tahoma,sans-serif}.certificate-hero{display:flex;align-items:center;justify-content:space-between;padding:24px 28px;background:linear-gradient(135deg,#111827,#263445);color:#fff;border:0;border-radius:12px}.certificate-hero h2{margin:5px 0 7px;color:#fff;font-size:26px}.certificate-hero p{margin:0;color:#cbd5e1}.certificate-kicker{color:#f0b429;font-size:10px;letter-spacing:1.6px}.certificate-total{display:flex;flex-direction:column;align-items:center;min-width:145px;padding:13px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.07)}.certificate-total strong{font-size:27px;color:#f0b429}.certificate-total span{font-size:11px;color:#dbe4ee}.certificate-create-box,.certificate-list-box{border-radius:12px}.certificate-tabs{margin-bottom:20px}.certificate-tabs>li>a{font-weight:bold}.certificate-tab-content{min-height:260px}.certificate-form{padding:5px}.certificate-section-title{display:flex;flex-direction:column;margin-bottom:20px;padding:13px 15px;border-right:4px solid #f0ad4e;background:#fafafa}.certificate-section-title b{font-size:15px}.certificate-section-title span{margin-top:5px;color:#777;font-size:12px}.certificate-form label{font-weight:700;font-size:12px}.ltr-input{direction:ltr;text-align:left}.certificate-file{height:auto;padding:6px}.certificate-code-box small{display:block;margin-top:5px;color:#888}.certificate-auto-code,.certificate-submit-wrap{padding-top:27px}.certificate-auto-code label{padding:10px 12px;border:1px solid #e6e6e6;border-radius:7px;background:#fafafa}.certificate-actions{text-align:left;margin-top:16px}.certificate-warning{padding:12px 14px;border:1px solid #f3d9a8;border-radius:8px;color:#765416;background:#fff9ed}.selected-users-bar{display:flex;gap:12px;align-items:flex-start;margin:8px 0 14px;padding:11px;border:1px solid #e7e7e7;border-radius:8px;background:#fafafa}.selected-users-bar>span{white-space:nowrap;font-weight:bold}.selected-user-chip{display:inline-flex;align-items:center;gap:6px;margin:2px;padding:5px 8px;border-radius:20px;color:#fff;background:#34495e;font-size:11px}.selected-user-chip button{padding:0;border:0;color:#fff;background:transparent}.certificate-user-results{min-height:120px;border:1px solid #e7e7e7;border-radius:9px;overflow:hidden}.certificate-loading{padding:35px;text-align:center;color:#888}.certificate-user-row{display:grid;grid-template-columns:42px 52px minmax(150px,1fr) 150px 180px;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #eee}.certificate-user-row:last-child{border-bottom:0}.certificate-user-row:hover{background:#fbfbfb}.certificate-user-avatar,.certificate-avatar{width:44px;height:44px;object-fit:cover;border-radius:50%;border:1px solid #ddd;background:#f1f1f1}.certificate-user-name b,.certificate-user-name small{display:block}.certificate-user-name small{direction:ltr;color:#777}.certificate-user-incomplete{color:#c0392b;font-size:10px}.certificate-list-head{display:flex;align-items:center;justify-content:space-between}.certificate-list-head h3{margin:0 0 18px}.certificate-filter{padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee}.certificate-table td{vertical-align:middle!important}.certificate-en-name{display:block;direction:ltr;text-align:left}.certificate-mobile{display:block;margin-top:4px;color:#888;direction:ltr;text-align:left}.certificate-code{display:inline-block;padding:5px 8px;color:#784f00;background:#fff3cd;border-radius:5px;direction:ltr;letter-spacing:1px}.certificate-delete-form{display:inline}.certificate-pagination{padding-top:12px}.certificate-pagination .pagination{margin:0}@@media(max-width:767px){.certificate-hero{align-items:flex-start;padding:18px}.certificate-total{min-width:105px;margin-right:10px}.certificate-hero h2{font-size:20px}.certificate-hero p{font-size:11px}.certificate-tabs>li{float:none;width:100%;text-align:center}.certificate-auto-code,.certificate-submit-wrap{padding-top:5px}.certificate-user-row{grid-template-columns:35px 45px minmax(120px,1fr);gap:7px}.certificate-user-row .certificate-user-mobile,.certificate-user-row .certificate-user-status{grid-column:3}.selected-users-bar{display:block}.selected-users-bar>span{display:block;margin-bottom:7px}.certificate-table{min-width:900px}}
+    </style>
+}
+
+@section Script {
+    <script src="@Url.Content("~/Assets/js/bootstrap-select.js")"></script>
+    <script>
+        $(function () {
+            $('.selectpicker').selectpicker({ liveSearch: true, noneResultsText: 'موردی پیدا نشد' });
+
+            var autoCode = $('#manual-auto-code');
+            var codeInput = $('#manual-certificate-code');
+            function syncCodeMode() {
+                codeInput.prop('disabled', autoCode.is(':checked')).prop('required', !autoCode.is(':checked'));
+                if (autoCode.is(':checked')) codeInput.val('');
+            }
+            autoCode.on('change', syncCodeMode); syncCodeMode();
+
+            var selected = {};
+            var timer = null;
+            var search = $('#certificate-user-search');
+            var results = $('#certificate-user-results');
+            var inputs = $('#selected-user-inputs');
+            var chips = $('#selected-user-chips');
+            var submit = $('#create-selected-certificates');
+            var accountEditUrl = '@Url.Action("Edit", "Account", new { area = "Crm" })';
+
+            function esc(value) { return $('<div>').text(value || '').html(); }
+            function isComplete(user) { return !!(user.EnglishFirstName && user.EnglishLastName); }
+            function renderSelected() {
+                inputs.empty(); chips.empty();
+                var ids = Object.keys(selected);
+                submit.prop('disabled', ids.length === 0);
+                if (!ids.length) { chips.html('<em>هنوز کاربری انتخاب نشده است.</em>'); return; }
+                ids.forEach(function (id) {
+                    var user = selected[id];
+                    inputs.append($('<input>', { type: 'hidden', name: 'AccountIds', value: id }));
+                    var label = (user.FullName || ((user.EnglishFirstName || '') + ' ' + (user.EnglishLastName || ''))).trim();
+                    chips.append('<span class="selected-user-chip" data-id="'+id+'">'+esc(label)+' <button type="button" aria-label="حذف">×</button></span>');
+                });
+            }
+            chips.on('click', 'button', function () { delete selected[$(this).closest('.selected-user-chip').data('id')]; renderSelected(); loadUsers(); });
+
+            function renderUsers(users) {
+                results.empty();
+                if (!users.length) { results.html('<div class="certificate-loading">کاربری پیدا نشد.</div>'); return; }
+                users.forEach(function (user) {
+                    var complete = isComplete(user);
+                    var checked = selected[user.ID] ? ' checked' : '';
+                    var disabled = complete ? '' : ' disabled';
+                    var image = user.PictureUrl ? '<img class="certificate-user-avatar" src="'+esc(user.PictureUrl)+'" alt="">' : '<span class="certificate-user-avatar"></span>';
+                    var enName = ((user.EnglishFirstName || '') + ' ' + (user.EnglishLastName || '')).trim();
+                    results.append('<label class="certificate-user-row">'+
+                        '<input type="checkbox" class="certificate-user-check" data-id="'+user.ID+'"'+checked+disabled+' />'+image+
+                        '<span class="certificate-user-name"><b>'+esc(user.FullName)+'</b><small>'+esc(enName)+'</small></span>'+
+                        '<span class="certificate-user-mobile">'+esc(user.Mobile)+'</span>'+
+                        '<span class="certificate-user-status">'+(complete ? '<span class="label label-success">آماده صدور</span>' : '<span class="certificate-user-incomplete">نام انگلیسی ناقص است</span>')+
+                        ' <a class="btn btn-xs btn-default" target="_blank" href="'+accountEditUrl+'/'+user.ID+'" onclick="event.stopPropagation()">ویرایش اطلاعات کاربر</a></span></label>');
+                    results.children().last().data('user', user);
+                });
+            }
+            results.on('change', '.certificate-user-check', function () {
+                var row = $(this).closest('.certificate-user-row');
+                var user = row.data('user');
+                if (this.checked) selected[user.ID] = user; else delete selected[user.ID];
+                renderSelected();
+            });
+            function loadUsers() {
+                results.html('<div class="certificate-loading">در حال دریافت کاربران...</div>');
+                $.getJSON('@Url.Action("UserSearch")', { q: search.val() || '' })
+                    .done(function (response) { renderUsers(response.items || []); })
+                    .fail(function () { results.html('<div class="certificate-loading text-danger">دریافت کاربران انجام نشد.</div>'); });
+            }
+            search.on('input', function () { clearTimeout(timer); timer = setTimeout(loadUsers, 280); });
+            loadUsers();
+        });
+    </script>
+}

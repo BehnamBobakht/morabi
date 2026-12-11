@@ -9,6 +9,7 @@ namespace Media
         {
             routes.IgnoreRoute("{resource}.axd/{*pathInfo}");
 
+            routes.MapRoute("MediaNationalCodeLogin", "login-national-code", new { controller = "Account", action = "NationalCodeLogin" });
             routes.MapRoute("MediaLogin", "login", new { controller = "Account", action = "Login" });
             routes.MapRoute("MediaRegister", "register", new { controller = "Account", action = "Register" });
             routes.MapRoute("MediaForget", "forget", new { controller = "Account", action = "Forget" });
@@ -18,6 +19,13 @@ namespace Media
             routes.MapRoute("LearningDocumentRead", "learning/documents/read/{id}", new { controller = "Documents", action = "Read", id = UrlParameter.Optional });
             routes.MapRoute("LearningDocuments", "learning/documents/{id}", new { controller = "Documents", action = "Index", id = UrlParameter.Optional });
             routes.MapRoute("Learning", "learning", new { controller = "Learning", action = "Index" });
+
+            routes.MapRoute(
+                name: "CourseWatchShort",
+                url: "w/{sessionId}",
+                defaults: new { controller = "Courses", action = "ShortWatch" },
+                constraints: new { sessionId = @"\d+" }
+            );
 
             routes.MapRoute(
                 name: "CourseWatch",

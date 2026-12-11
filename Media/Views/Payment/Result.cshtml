@@ -1,3 +1,30 @@
 ﻿@model Media.Models.MediaPaymentResultViewModel
-@{ViewBag.Title=Model.Success?"پرداخت موفق":"نتیجه پرداخت";}
-<section class="container payment-result-page"><div class="payment-result-card @(Model.Success?"success":"failed")"><div class="payment-result-icon">@(Model.Success?"✓":"!")</div><h1>@(Model.Success?"پرداخت موفق":"پرداخت ناموفق")</h1><p>@Model.Message</p>@if(!string.IsNullOrWhiteSpace(Model.ReferenceNumber)){<div class="tracking-code"><span>کد رهگیری</span><strong>@Model.ReferenceNumber</strong></div>}@if(Model.Success&&Model.ProductId.HasValue){<a class="auth-submit payment-watch-button" href="@Url.Action("Watch","Courses",new{id=Model.ProductId.Value})">مشاهده ویدئوهای @Model.ProductTitle</a>}else{<a class="auth-submit payment-watch-button" href="@Url.Action("Index","Learning")">بازگشت به دوره‌ها</a>}</div></section>
+@{ ViewBag.Title = Model.Success ? "پرداخت موفق" : "نتیجه پرداخت"; }
+<section class="container payment-result-page">
+    <div class="payment-result-card @(Model.Success ? "success" : "failed")">
+        <div class="payment-result-icon" aria-hidden="true">@(Model.Success ? "✓" : "!")</div>
+        <span class="payment-result-kicker">نتیجه تراکنش</span>
+        <h1>@(Model.Success ? "پرداخت موفق" : "پرداخت ناموفق")</h1>
+        <p class="payment-result-message">@Model.Message</p>
+        @if (!string.IsNullOrWhiteSpace(Model.ReferenceNumber))
+        {
+            <div class="tracking-code"><span>کد رهگیری</span><strong>@Model.ReferenceNumber</strong></div>
+        }
+        @if (!Model.Success)
+        {
+            <a class="course-manager-contact" href="tel:09198780458" aria-label="تماس با مدیر دوره، 09198780458">
+                <span class="course-manager-contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 3.8 9.5 7c.4.6.3 1.3-.2 1.8l-1.2 1.1c1.2 2.6 3.3 4.7 5.9 5.9l1.1-1.2c.5-.5 1.2-.6 1.8-.2l3.2 2.3c.6.4.8 1.1.5 1.7-.6 1.3-1.9 2.2-3.4 2.2C9.6 20.6 3.4 14.4 3.4 6.8c0-1.5.9-2.8 2.2-3.4.6-.3 1.3-.1 1.6.4Z" /></svg></span>
+                <span><small>شماره تماس مدیر دوره</small><strong dir="ltr">09198780458</strong></span>
+                <span class="course-manager-contact-action">تماس</span>
+            </a>
+        }
+        @if (Model.Success && Model.ProductId.HasValue)
+        {
+            <a class="auth-submit payment-watch-button" href="@Url.Action("Watch", "Courses", new { id = Model.ProductId.Value })">مشاهده ویدئوهای @Model.ProductTitle</a>
+        }
+        else
+        {
+            <a class="auth-submit payment-watch-button" href="@Url.Action("Index", "Learning")">بازگشت به دوره‌ها</a>
+        }
+    </div>
+</section>

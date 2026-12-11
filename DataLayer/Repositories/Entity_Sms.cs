@@ -52,7 +52,13 @@ namespace DataLayer.Repositories
 
         public void SendCenter()
         {
-            List<Sms> list = _context.Sms.Where(p => p.IsSend == false).Take(100).ToList();
+            DateTime now = DateTime.Now;
+            List<Sms> list = _context.Sms
+                .Where(p => p.IsSend == false &&
+                            (p.LastSendDatetime == null || p.LastSendDatetime <= now))
+                .OrderBy(p => p.LastSendDatetime)
+                .Take(100)
+                .ToList();
             if (list.Count > 0)
             {
                 foreach (Sms item in list)
@@ -221,6 +227,15 @@ namespace DataLayer.Repositories
                 request.AddQueryParameter("token", sms.Token1);
                 request.AddQueryParameter("token2", sms.Token2);
                 request.AddQueryParameter("token3", sms.Token3);
+                var token10 = GetLookupToken10(setting.SmsType.Label, sms.Body);
+                if (!string.IsNullOrWhiteSpace(token10))
+                {
+                    // RestSharp encodes query values once and Kavenegar Lookup decodes the
+                    // token again. Pre-encode the complete URL so every reserved character
+                    // (+, &, ?, #, %, etc.) survives both steps and returns to its original form.
+                    var encodedToken10 = Uri.EscapeDataString(token10);
+                    request.AddQueryParameter("token10", encodedToken10);
+                }
                 IRestResponse response = client.Execute(request);
                 dynamic result = JsonConvert.DeserializeObject(response.Content);
                 sms.StatusText = result.statustext;
@@ -234,6 +249,26 @@ namespace DataLayer.Repositories
                 _context.SaveChanges();
             }
         }
+
+        private static string GetLookupToken10(string smsTypeLabel, string body)
+        {
+            if (string.IsNullOrWhiteSpace(smsTypeLabel) || string.IsNullOrWhiteSpace(body)) return null;
+            if (string.Equals(smsTypeLabel, Enum_SmsType.COURSE_ENROLL_SUCCESS.ToString(), StringComparison.OrdinalIgnoreCase))
+                return ExtractBodyValue(body, "کانال تلگرام:");
+            if (string.Equals(smsTypeLabel, Enum_SmsType.MEDIA_COURSE_ENROLL_SUCCESS.ToString(), StringComparison.OrdinalIgnoreCase))
+                return ExtractBodyValue(body, "لینک دسترسی به ویدیو کلاس:");
+            return null;
+        }
+
+        private static string ExtractBodyValue(string body, string label)
+        {
+            var index = body.IndexOf(label, StringComparison.OrdinalIgnoreCase);
+            if (index < 0) return null;
+            var remainder = body.Substring(index + label.Length).TrimStart(' ', '\t', '\r', '\n');
+            var lineEnd = remainder.IndexOfAny(new[] { '\r', '\n' });
+            return (lineEnd < 0 ? remainder : remainder.Substring(0, lineEnd)).Trim();
+        }
+
 
         private void SendSingleBehpardazanPayamak(SmsProvider provider, SmsNumber number, SmsSetting setting, Sms sms)
         {

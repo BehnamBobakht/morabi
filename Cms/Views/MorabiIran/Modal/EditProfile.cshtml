@@ -1,12 +1,16 @@
 ﻿<div class="modal fade" id="edit_profile_modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-dialog modal-dialog-centered modal-lg profile-edit-modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header producttotal justify-content-start">
-                <h5 class="modal-title" id="edit_profile_modal">@Resource.Lang.EditProfile</h5>
+                <div>
+                    <h5 class="modal-title" id="editProfileModalTitle">@Resource.Lang.EditProfile</h5>
+                    <p class="profile-edit-subtitle">اطلاعات فردی و مدارک حساب خود را تکمیل کنید</p>
+                </div>
+                <button type="button" class="profile-edit-close" data-bs-dismiss="modal" aria-label="بستن"><span aria-hidden="true">&times;</span></button>
             </div>
             <div class="modal-body text-right">
-                <form action="">
-                    <div class="row">
+                <form action="" class="profile-edit-form">
+                    <div class="row profile-edit-grid">
                         <div class="address_modal_input col-lg-6 text-center">
                             <input type="hidden" id="ProfilePicId" name="" />
                             <label for="name">تصویر پرسنلی : </label>
@@ -31,7 +35,7 @@
                             <button class="btn btn-danger m-1" id="btbRemovePic2" onclick="RemovePic2(1)">@Resource.Lang.Delete</button>
                             <!--/ko-->
                         </div>
-                        <div class="address_modal_input col-lg-6 text-center">
+                        <div class="address_modal_input col-lg-6 text-center d-none">
 
                             <label for="name">تصویر شناسنامه : </label>
                             <input type="file" id="ShenasnamehPictureId" file-type="picture" class="upload-file2" name="ShenasnamehPictureId" target-name="2" data-height="220" />
@@ -43,7 +47,7 @@
                             <button class="btn btn-danger m-1" id="btbRemovePic2" onclick="RemovePic2(2)">@Resource.Lang.Delete</button>
                             <!--/ko-->
                         </div>
-                        <div class="address_modal_input col-lg-6 text-center">
+                        <div class="address_modal_input col-lg-6 text-center d-none">
 
                             <label for="name">تصویر پاسپورت : </label>
                             <input type="file" id="PassportPictureId" file-type="picture" class="upload-file2" name="PassportPictureId" target-name="3" data-height="220" />
@@ -55,7 +59,7 @@
                             <button class="btn btn-danger m-1" id="btbRemovePic2" onclick="RemovePic2(3)">@Resource.Lang.Delete</button>
                             <!--/ko-->
                         </div>
-                        <div class="address_modal_input col-lg-6 text-center">
+                        <div class="address_modal_input col-lg-6 text-center d-none">
 
                             <label for="name">تصویر بیمه ورزشی : </label>
                             <input type="file" id="InsurancePictureId" file-type="picture" class="upload-file2" name="InsurancePictureId" target-name="4" data-height="220" />
@@ -67,7 +71,7 @@
                             <button class="btn btn-danger m-1" id="btbRemovePic2" onclick="RemovePic2(4)">@Resource.Lang.Delete</button>
                             <!--/ko-->
                         </div>
-                        <div class="address_modal_input col-lg-6 text-center">
+                        <div class="address_modal_input col-lg-6 text-center d-none">
 
                             <label for="name">تصویر مدرک تحصیلی : </label>
                             <input type="file" id="EduactionPictureId" file-type="picture" class="upload-file2" name="EduactionPictureId" target-name="5" data-height="220" />
@@ -79,7 +83,7 @@
                             <button class="btn btn-danger m-1" id="btbRemovePic2" onclick="RemovePic2(5)">@Resource.Lang.Delete</button>
                             <!--/ko-->
                         </div>
-                        <div class="address_modal_input col-lg-6 text-center">
+                        <div class="address_modal_input col-lg-6 text-center d-none">
 
                             <label for="name">تصویر مدرک مربیگری درجه 2 : </label>
                             <input type="file" id="Coaching2PictureId" file-type="picture" class="upload-file2" name="Coaching2PictureId" target-name="6" data-height="220" />
@@ -91,7 +95,7 @@
                             <button class="btn btn-danger m-1" id="btbRemovePic2" onclick="RemovePic2(6)">@Resource.Lang.Delete</button>
                             <!--/ko-->
                         </div>
-                        <div class="address_modal_input col-lg-6 text-center">
+                        <div class="address_modal_input col-lg-6 text-center d-none">
 
                             <label for="name">تصویر مدرک مربیگری درجه 3 : </label>
                             <input type="file" id="Coaching3PictureId" file-type="picture" class="upload-file2" name="Coaching3PictureId" target-name="7" data-height="220" />
@@ -179,7 +183,7 @@
             </div>
             <div class="modal-footer d-flex">
                 <button type="button" class="btn default_btn  flex-fill m-3" data-bs-dismiss="modal">@Resource.Lang.Close</button>
-                <button type="button" class="btn primary_btn  flex-fill m-3" codeprocess-action="account-edit" codeprocess-callback="closeModal,reLoadPage"><span>@Resource.Lang.Register</span></button>
+                <button type="button" class="btn primary_btn flex-fill m-3" codeprocess-action="account-edit" codeprocess-callback="closeModal,reLoadPage"><span>@Resource.Lang.Register</span></button>
             </div>
         </div>
     </div>

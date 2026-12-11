@@ -29,6 +29,7 @@ namespace Cms
             routes.MapRoute("ProductBrand_Page", "pb/{pbid}/{pbidname}", new { controller = "ProductBrand", action = "Index", apiId = UrlParameter.Optional });
             routes.MapRoute("ProductBrand_Search_Page", "brands", new { controller = "ProductBrand", action = "Search" });
             routes.MapRoute("Logout", "logout", new { controller = "Account", action = "Logout" }, new[] { "Cms.Controllers" });
+            routes.MapRoute("NationalCodeLogin", "login-national-code", new { controller = "Account", action = "NationalCodeLogin" }, new[] { "Cms.Controllers" });
             routes.MapRoute("Login", "login", new { controller = "Account", action = "Login" }, new[] { "Cms.Controllers" });
             routes.MapRoute("SignIn", "signin", new { controller = "Account", action = "SignIn" }, new[] { "Cms.Controllers" });
             routes.MapRoute("SignUp", "signup", new { controller = "Account", action = "SignUp" });

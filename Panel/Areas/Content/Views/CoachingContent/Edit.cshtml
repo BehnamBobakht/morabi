@@ -1,0 +1,51 @@
+@model Panel.Areas.Content.Models.CoachingContentFormModel
+@{
+    ViewBag.Title = "ویرایش محتوا سایت کوچینگ";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@section Header {
+    <link rel="stylesheet" type="text/css" href="~/assets/plugins/fileuploads/css/dropify.min.css" />
+    <style>
+        .coaching-content-card { border-top: 3px solid #f0ad4e; }
+        .coaching-content-card .card-title { margin: 0 0 22px; font-weight: 700; }
+        .form-actions { padding-top: 18px; border-top: 1px solid #eee; }
+        .form-actions .btn { min-width: 120px; }
+        .coaching-picture-box .text-muted { display: block; margin-top: 8px; }
+    </style>
+}
+
+@section Script {
+    <script src="~/assets/plugins/tinymce/tinymce.min.js"></script>
+    <script src="~/assets/plugins/fileuploads/js/dropify.min.js"></script>
+    <script>
+        $(function () {
+            $('.dropify').dropify();
+            toggleCoachingFields();
+            $('#CategoryId').on('change', toggleCoachingFields);
+        });
+
+        function toggleCoachingFields() {
+            var isSlider = $('#CategoryId').val() === '4';
+            $('.js-description-fields').toggle(!isSlider);
+            $('.slider-help').toggle(isSlider);
+        }
+    </script>
+}
+
+<div class="col-sm-12">
+    <div class="card-box coaching-content-card">
+        <a href="@Url.Action("Index")" class="icon circle-icon glyphicon glyphicon-arrow-left"
+           data-toggle="tooltip" title="بازگشت"></a>
+        <h3 class="card-title">ویرایش محتوا</h3>
+
+        @using (Html.BeginForm("Edit", "CoachingContent", new { area = "Content" },
+            FormMethod.Post, new { enctype = "multipart/form-data", autocomplete = "off" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+            @Html.Partial("_Form", Model)
+        }
+    </div>
+</div>
+

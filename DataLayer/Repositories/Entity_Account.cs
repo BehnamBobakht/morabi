@@ -194,29 +194,40 @@ namespace DataLayer.Repositories
             http.Session.Remove(AccountCookieSessionKey);
             if (loginCookie != null)
             {
+                var nationalLoginCookie = loginCookie.Values["NATIONALLOGIN"];
+                var isNationalLogin = !string.IsNullOrEmpty(nationalLoginCookie) &&
+                    string.Equals(BaseSecurity.DecryptText(nationalLoginCookie), "1", StringComparison.Ordinal);
                 if (
                     (
                         !string.IsNullOrEmpty(loginCookie.Values["EMAIL"]) ||
                         !string.IsNullOrEmpty(loginCookie.Values["MOBILE"]) ||
                         !string.IsNullOrEmpty(loginCookie.Values["NATIONALCODE"])
                     ) &&
-                    !string.IsNullOrEmpty(loginCookie.Values["PASSWORD"]))
+                    (isNationalLogin || !string.IsNullOrEmpty(loginCookie.Values["PASSWORD"])))
                 {
                     string Email = BaseSecurity.DecryptText(loginCookie.Values["EMAIL"]);
                     string Mobile = BaseSecurity.DecryptText(loginCookie.Values["MOBILE"]);
                     string NationalCode = BaseSecurity.DecryptText(loginCookie.Values["NATIONALCODE"]);
-                    string Password = BaseSecurity.DecryptText(loginCookie.Values["PASSWORD"]);
                     string UserName = BaseSecurity.DecryptText(loginCookie.Values["USERNAME"]);
-                    string tempPassword = BaseSecurity.HashMd5(Password);
-                    string tempSecondPassword = BaseSecurity.HashPassword(new Guid(), Password);
-
-                    Account tempAccount = new Account()
+                    Account RememberUser;
+                    if (isNationalLogin)
                     {
-                        Email = Email,
-                        Mobile = Mobile,
-                        NationalCode = NationalCode
-                    };
-                    Account RememberUser = GetFromUsernameAndPassword(tempAccount, tempPassword, tempSecondPassword);
+                        RememberUser = _context.Account.FirstOrDefault(p => !p.Deleted &&
+                            p.Mobile == Mobile && p.NationalCode == NationalCode);
+                    }
+                    else
+                    {
+                        string Password = BaseSecurity.DecryptText(loginCookie.Values["PASSWORD"]);
+                        string tempPassword = BaseSecurity.HashMd5(Password);
+                        string tempSecondPassword = BaseSecurity.HashPassword(new Guid(), Password);
+                        Account tempAccount = new Account()
+                        {
+                            Email = Email,
+                            Mobile = Mobile,
+                            NationalCode = NationalCode
+                        };
+                        RememberUser = GetFromUsernameAndPassword(tempAccount, tempPassword, tempSecondPassword);
+                    }
                     if (RememberUser != null)
                     {
                         ViewAccount entity = new ViewAccount(RememberUser);
@@ -448,6 +459,21 @@ namespace DataLayer.Repositories
             loginCookie.Values.Add("NATIONALCODE", BaseSecurity.EncryptText(account.NationalCode));
             loginCookie.Values.Add("PASSWORD", BaseSecurity.EncryptText(password));
             loginCookie.Values.Add("USERNAME", BaseSecurity.EncryptText(account.UserName));
+            if (remember)
+                loginCookie.Expires = DateTime.UtcNow.AddMonths(1);
+
+            HttpContext.Current.Response.Cookies.Set(loginCookie);
+            CacheCurrentAccount(account, loginCookie.Value);
+        }
+
+        public void SetCurrentAccountByNationalCode(ViewAccount account, bool remember)
+        {
+            var loginCookie = CreateAccountCookie();
+            loginCookie.Values.Add("EMAIL", BaseSecurity.EncryptText(account.Email));
+            loginCookie.Values.Add("MOBILE", BaseSecurity.EncryptText(account.Mobile));
+            loginCookie.Values.Add("NATIONALCODE", BaseSecurity.EncryptText(account.NationalCode));
+            loginCookie.Values.Add("USERNAME", BaseSecurity.EncryptText(account.UserName));
+            loginCookie.Values.Add("NATIONALLOGIN", BaseSecurity.EncryptText("1"));
             if (remember)
                 loginCookie.Expires = DateTime.UtcNow.AddMonths(1);
 

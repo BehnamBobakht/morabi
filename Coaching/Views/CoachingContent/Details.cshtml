@@ -1,0 +1,18 @@
+@model Coaching.Models.CoachingContentItem
+@{ ViewBag.Title = Model.Title; }
+
+<article class="course-detail">
+    <a class="course-detail__back" href="@Url.RouteUrl("CoachingCourses")"><span aria-hidden="true">←</span> Back to courses</a>
+    <div class="course-detail__hero">
+        <img src="@Model.PictureUrl" alt="@Model.Title" />
+        <div>
+            <span class="course-detail__type">@(Model.CategoryId == 1 ? "HELD COURSE" : "UPCOMING COURSE")</span>
+            <h1>@Model.Title</h1>
+            @if (!string.IsNullOrWhiteSpace(Model.ShortDescription)) { <p>@Model.ShortDescription</p> }
+        </div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(Model.LongDescription))
+    {
+        <section class="course-detail__content">@Html.Raw(Model.LongDescription)</section>
+    }
+</article>

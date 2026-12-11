@@ -44,6 +44,40 @@ namespace Media.Controllers
         }
 
         [HttpGet]
+        public ActionResult NationalCodeLogin(string back = "/learning")
+        {
+            if (_context.Account.GetCurrentAccount() != null) return SafeRedirect(back);
+            ViewBag.Back = back;
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NationalCodeLogin(string mobile, string nationalCode, bool remember = true, string back = "/learning")
+        {
+            ViewBag.Back = back;
+            mobile = (mobile ?? string.Empty).GetEnglish().Trim();
+            nationalCode = (nationalCode ?? string.Empty).GetEnglish().Trim();
+            if (mobile.Length != 11 || !mobile.All(char.IsDigit) || nationalCode.Length != 10 || !nationalCode.All(char.IsDigit))
+            {
+                ViewBag.Error = "شماره موبایل یا کد ملی صحیح نیست.";
+                return View();
+            }
+
+            var account = _context.Account.FirstOrDefault(x => !x.Deleted && x.Mobile == mobile && x.NationalCode == nationalCode);
+            if (account == null)
+            {
+                ViewBag.Error = "شماره موبایل و کد ملی با اطلاعات حساب مطابقت ندارد.";
+                return View();
+            }
+
+            var accountVm = new ViewAccount(account);
+            _context.Account.SetCurrentAccountByNationalCode(accountVm, remember);
+            MergeCart(accountVm.Id);
+            return SafeRedirect(back);
+        }
+
+        [HttpGet]
         public ActionResult Forget()
         {
             if (_context.Account.GetCurrentAccount() != null) return RedirectToRoute("Learning");
@@ -91,11 +125,14 @@ namespace Media.Controllers
         {
             ViewBag.Back = back;
             LoadStates(account == null ? null : account.StateId);
+            // Registration hashes account.Password in-place; the login cookie must retain
+            // the original submitted password so it can be validated on later requests.
+            var loginPassword = account == null ? null : account.Password;
             var result = ApiAccount.Post_DoRegister(_context, account, true, confirmPassword);
             if (result.Code == ApiResult.ResponseCode.Success)
             {
-                var accountVm = new ViewAccount(account);
-                _context.Account.SetCurrentAccount(accountVm, account.Password, true);
+                var accountVm = result.Value as ViewAccount ?? new ViewAccount(account);
+                _context.Account.SetCurrentAccount(accountVm, loginPassword, true);
                 MergeCart(account.ID);
                 return SafeRedirect(back);
             }

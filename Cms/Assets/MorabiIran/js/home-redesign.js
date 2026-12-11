@@ -47,7 +47,6 @@ $$(".event-shot button,.testimonial>button").forEach(button=>button.addEventList
   const playing=button.dataset.playing==="true";button.dataset.playing=String(!playing);button.textContent=playing?"▶":"Ⅱ";button.setAttribute("aria-label",playing?"پخش ویدئو":"توقف ویدئو");
 }));
 
-$(".newsletter form").addEventListener("submit",e=>{e.preventDefault();const button=$("button",e.currentTarget),previous=button.textContent;button.textContent="ثبت شد ✓";button.disabled=true;setTimeout(()=>{button.textContent=previous;button.disabled=false;e.currentTarget.reset()},2200)});
 
 const sections=$$("main section[id]"),navLinks=$$(".desktop-nav a");
 const activeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id))}}),{rootMargin:"-42% 0px -50%"});

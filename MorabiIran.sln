@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.12.35521.163 d17.12
+VisualStudioVersion = 17.12.35521.163
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataLayer", "DataLayer\DataLayer.csproj", "{37746AED-174A-44F4-B2C5-606FC4E76F8A}"
 EndProject
@@ -18,6 +18,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PublicDate", "PublicDate\PublicDate.csproj", "{79D99DD2-8EB1-443D-A6FA-65AA876D6DDD}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Media", "Media\Media.csproj", "{A2FD20FC-47E4-4A39-AD0C-76B6CB910482}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Coaching", "Coaching\Coaching.csproj", "{76289BA0-67D4-4AA2-A60C-3A5A6246DF11}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +59,10 @@ Global
 		{A2FD20FC-47E4-4A39-AD0C-76B6CB910482}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A2FD20FC-47E4-4A39-AD0C-76B6CB910482}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A2FD20FC-47E4-4A39-AD0C-76B6CB910482}.Release|Any CPU.Build.0 = Release|Any CPU
+		{76289BA0-67D4-4AA2-A60C-3A5A6246DF11}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{76289BA0-67D4-4AA2-A60C-3A5A6246DF11}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{76289BA0-67D4-4AA2-A60C-3A5A6246DF11}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{76289BA0-67D4-4AA2-A60C-3A5A6246DF11}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

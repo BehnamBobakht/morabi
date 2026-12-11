@@ -1,26 +1,27 @@
 ﻿<div class="modal-body">
+    <div class="address-form-error d-none" role="alert" aria-live="assertive"></div>
     @*<form action="">*@
     <div class="row">
         <div class="address_modal_input col-lg-6">
             <label for="name">@Resource.Lang.FullName (@Resource.Lang.Receiver): </label>
-            <input type="text" data-bind="value: viewModel.Account.Addresses.Item.NameFamily" name="name" class="form-control">
+            <input type="text" data-bind="value: viewModel.Account.Addresses.Item.NameFamily" name="name" class="form-control" autocomplete="name" required>
         </div>
         
 
         <div class="address_modal_input col-lg-6">
             <label for="phone">@Resource.Lang.Mobile (@Resource.Lang.Receiver):</label>
-            <input type="text" data-bind="value: viewModel.Account.Addresses.Item.Mobile" name="phone" class="form-control">
+            <input type="tel" data-bind="value: viewModel.Account.Addresses.Item.Mobile" name="mobile" class="form-control" inputmode="numeric" autocomplete="tel" maxlength="11" required>
         </div>
         <div class="address_modal_input col-lg-6">
             <label for="phone">@Resource.Lang.Phone (@Resource.Lang.Receiver):</label>
-            <input type="text" data-bind="value: viewModel.Account.Addresses.Item.Phone" name="phone" class="form-control">
+            <input type="tel" data-bind="value: viewModel.Account.Addresses.Item.Phone" name="phone" class="form-control" inputmode="numeric" autocomplete="tel-national">
         </div>
 
 
 
         <div class="address_modal_input col-lg-6">
             <label for="phone">@Resource.Lang.PostalCode :</label>
-            <input type="text" data-bind="value: viewModel.Account.Addresses.Item.PostalCode" maxlength="10" name="postalCode" class="form-control">
+            <input type="text" data-bind="value: viewModel.Account.Addresses.Item.PostalCode" maxlength="10" name="postalCode" class="form-control" inputmode="numeric" autocomplete="postal-code">
         </div>
         <div class="address_modal_input col-lg-6">
             <label for="phone">@Resource.Lang.Country : </label>
@@ -59,7 +60,7 @@
         </div>
         <div class="address_modal_input col-lg-12">
             <label for="address">@Resource.Lang.Address (@Resource.Lang.Receiver):</label>
-            <textarea name="address" id="" data-bind="value: viewModel.Account.Addresses.Item.AddressValue" class="form-control"></textarea>
+            <textarea name="address" data-bind="value: viewModel.Account.Addresses.Item.AddressValue" class="form-control" autocomplete="street-address" required></textarea>
         </div>
 
     </div>

@@ -1,0 +1,31 @@
+@model Coaching.Models.CoachingAboutViewModel
+@{ ViewBag.Title = "About Us"; }
+
+@if (!string.IsNullOrWhiteSpace(Model.Error))
+{
+    <div class="notice error about-notice">@Model.Error</div>
+}
+else if (Model.Content == null)
+{
+    <div class="about-empty"><h1>About Us</h1><p>About content will be available soon.</p></div>
+}
+else
+{
+    <article class="about-page @(string.IsNullOrWhiteSpace(Model.Content.PictureUrl) ? "without-image" : "")">
+        <section class="about-hero">
+            @if (!string.IsNullOrWhiteSpace(Model.Content.PictureUrl))
+            {
+                <div class="about-hero__image"><img src="@Model.Content.PictureUrl" alt="@Model.Content.Title" /></div>
+            }
+            <div class="about-hero__copy">
+                <span>INTERNATIONAL SPORTS COACHING ACADEMY</span>
+                <h1>@Model.Content.Title</h1>
+                @if (!string.IsNullOrWhiteSpace(Model.Content.ShortDescription)) { <p>@Model.Content.ShortDescription</p> }
+            </div>
+        </section>
+        @if (!string.IsNullOrWhiteSpace(Model.Content.LongDescription))
+        {
+            <section class="about-content">@Html.Raw(Model.Content.LongDescription)</section>
+        }
+    </article>
+}

@@ -16,7 +16,7 @@ namespace Media.Controllers
         {
             var result = new List<LearningCourseViewModel>();
             const string sql = @"
-SELECT p.ID,p.Name,p.Description,REPLACE(pic.Url,'SYSTEM_TYPE_PANEL','/panel') ImageUrl,
+SELECT p.ID,p.Name,p.Description,p.TeacherNameFa,REPLACE(pic.Url,'SYSTEM_TYPE_PANEL','/panel') ImageUrl,
  (SELECT COUNT(*) FROM dbo.CourseVideoSession s WHERE s.ProductId=p.ID AND s.Active=1) VideoCount,
  (SELECT COUNT(*) FROM dbo.CourseVideoSession s WHERE s.ProductId=p.ID AND s.Active=1 AND s.IsDemo=1) DemoVideoCount,
  (SELECT COUNT(*) FROM dbo.CourseVideoSession s INNER JOIN dbo.CourseVideoVisit v ON v.CourseVideoSessionId=s.ID AND v.AccountId=@A WHERE s.ProductId=p.ID AND s.Active=1) ViewedVideoCount,
@@ -53,7 +53,7 @@ ORDER BY IsOwned DESC,p.ID DESC";
                         var isOwned = (bool)r["IsOwned"];
                         result.Add(new LearningCourseViewModel
                         {
-                            ID = (int)r["ID"], Title = Convert.ToString(r["Name"]), Description = Convert.ToString(r["Description"]), ImageUrl = Convert.ToString(r["ImageUrl"]),
+                            ID = (int)r["ID"], Title = Convert.ToString(r["Name"]), Description = Convert.ToString(r["Description"]), TeacherNameFa = Convert.ToString(r["TeacherNameFa"]), ImageUrl = Convert.ToString(r["ImageUrl"]),
                             IsOwned = isOwned, HasVideos = videoCount > 0, HasDemoVideos = demoVideoCount > 0,
                             HasDocuments = documentCount > 0, HasExam = (bool)r["HasExam"], VideoCount = videoCount,
                             ViewedVideoCount = viewedVideoCount, DocumentCount = documentCount,

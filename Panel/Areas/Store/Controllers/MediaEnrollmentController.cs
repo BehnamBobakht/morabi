@@ -107,6 +107,7 @@ namespace Panel.Areas.Store.Controllers
                     {
                         try
                         {
+                            var wasInserted = false;
                             using (var command = new SqlCommand("dbo.Media_EnrollAccountInCourse", connection))
                             {
                                 command.CommandType = CommandType.StoredProcedure;
@@ -116,9 +117,42 @@ namespace Panel.Areas.Store.Controllers
                                 using (var reader = command.ExecuteReader())
                                 {
                                     if (reader.Read() && Convert.ToBoolean(reader["Inserted"]))
+                                    {
                                         inserted++;
+                                        wasInserted = true;
+                                    }
                                     else
                                         skipped++;
+                                }
+                            }
+                            if (wasInserted)
+                            {
+                                var account = _context.Account.GetById(Convert.ToInt32(accountId));
+                                var product = _context.Product.GetById(productId);
+                                var orderId = LatestManualOrderId(connection, accountId, productId);
+                                var trackingCode = orderId > 0 ? orderId.ToString() : "ثبت-دستی";
+                                // فعلاً برای تست، پیامک‌های ثبت دستی مدیر بلافاصله وارد صف ارسال می‌شوند.
+                                var sendAt = DateTime.Now;
+
+                                // ثبت دستی مدیر همیشه پیام ثبت‌نام اصلی دوره و لینک تلگرام را دارد.
+                                BaseSms.SaveCourseEnrollmentSms(
+                                    _context,
+                                    account,
+                                    product,
+                                    trackingCode,
+                                    sendAt);
+
+                                // اگر دوره جلسه ویدئویی فعال دارد، پیام لینک پنل ویدئو نیز جداگانه ارسال می‌شود.
+                                var firstSessionId = FirstActiveVideoSessionId(connection, productId);
+                                if (firstSessionId.HasValue)
+                                {
+                                    BaseSms.SaveMediaCourseEnrollmentSms(
+                                        _context,
+                                        account,
+                                        product,
+                                        trackingCode,
+                                        firstSessionId.Value,
+                                        sendAt);
                                 }
                             }
                         }
@@ -147,6 +181,37 @@ namespace Panel.Areas.Store.Controllers
 
             var entityBuilder = new EntityConnectionStringBuilder(setting.ConnectionString);
             return new SqlConnection(entityBuilder.ProviderConnectionString);
+        }
+
+        private static int LatestManualOrderId(SqlConnection connection, long accountId, int productId)
+        {
+            const string sql = @"SELECT TOP (1) ao.ID
+                FROM dbo.AccountOrder ao
+                INNER JOIN dbo.AccountOrderProduct aop ON aop.OrderId=ao.ID
+                WHERE ao.AccountId=@AccountId AND aop.ProductId=@ProductId AND ISNULL(ao.IsManualByAdmin,0)=1
+                ORDER BY ao.ID DESC";
+            using (var command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@AccountId", SqlDbType.BigInt).Value = accountId;
+                command.Parameters.Add("@ProductId", SqlDbType.Int).Value = productId;
+                var value = command.ExecuteScalar();
+                return value == null || value == DBNull.Value ? 0 : Convert.ToInt32(value);
+            }
+        }
+
+        private static int? FirstActiveVideoSessionId(SqlConnection connection, int productId)
+        {
+            const string sql = @"SELECT TOP (1) ID
+                FROM dbo.CourseVideoSession
+                WHERE ProductId=@ProductId AND Active=1
+                ORDER BY SortOrder,ID";
+
+            using (var command = new SqlCommand(sql, connection))
+            {
+                command.Parameters.Add("@ProductId", SqlDbType.Int).Value = productId;
+                var value = command.ExecuteScalar();
+                return value == null || value == DBNull.Value ? (int?)null : Convert.ToInt32(value);
+            }
         }
 
         protected override void Dispose(bool disposing)

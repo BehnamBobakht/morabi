@@ -7,6 +7,7 @@
 @media(max-width:560px){.lesson-title-row{flex-direction:column;gap:4px}.watch-progress-badge{margin-top:0}.private-badge{top:10px;right:10px;font-size:11px}}
 
 .video-shell video{display:block;width:100%;height:100%;min-height:420px;object-fit:contain;background:#050505}.session-item{text-decoration:none}.empty-state{padding:40px;text-align:center;width:100%}
+.locked-video-shell{background:#f4f5f6}.locked-course-poster{display:block;width:100%;height:100%;min-height:420px;padding:0;border:0;background:#f4f5f6;cursor:pointer}.locked-course-poster img{display:block;width:100%;height:100%;min-height:420px;max-height:72vh;object-fit:contain;background:#f4f5f6}@media(max-width:560px){.locked-course-poster,.locked-course-poster img{min-height:260px;max-height:52vh}}
 /* Watch page progress, session list and previous/next navigation */
 .player-page .player-layout{direction:ltr;grid-template-columns:minmax(0,2.15fr) minmax(340px,1fr)}
 .player-page .player-column,.player-page .sessions-panel{direction:rtl}.player-page .player-column{grid-column:1;grid-row:1}.player-page .sessions-panel{grid-column:2;grid-row:1}
@@ -49,6 +50,12 @@
 .player-page .lesson-nav-placeholder{min-width:220px}
 @media(max-width:980px){.player-page .player-layout{grid-template-columns:1fr;direction:rtl}.player-page .player-column,.player-page .sessions-panel{grid-column:1}.player-page .player-column{grid-row:1}.player-page .sessions-panel{grid-row:2;position:static}.player-page .session-list{max-height:none}}
 @media(max-width:560px){.player-page .sessions-title-row h2{font-size:20px}.player-page .progress-percent{width:48px;height:48px;border-width:5px}.player-page .progress-caption{align-items:flex-start;flex-direction:column;gap:4px}.player-page .session-item{padding:10px 12px;grid-template-columns:36px minmax(0,1fr) auto}.player-page .session-action{width:34px;height:34px}.player-page .lesson-navigation{gap:10px}.player-page .lesson-nav-placeholder{display:none}.player-page .lesson-nav{min-width:0}.player-page .lesson-nav strong{max-width:190px}}
+
+/* Mobile course-session titles: readable two-line labels using Anjoman. */
+.player-page .sessions-panel,.player-page .session-item,.player-page .session-copy{font-family:"AnjomanMax",Tahoma,sans-serif}
+.player-page .session-copy strong{display:block;overflow:visible;font-family:"AnjomanMax",Tahoma,sans-serif;line-height:1.8;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+.player-page .session-row .session-item{height:auto}
+@media(max-width:560px){.player-page .session-row .session-item{min-height:92px;padding:11px 10px;grid-template-columns:34px minmax(0,1fr) 54px;align-items:center;gap:8px}.player-page .session-copy{gap:3px}.player-page .session-copy strong{display:block;overflow:visible;font-family:"AnjomanMax",Tahoma,sans-serif;font-size:13px;font-weight:700;line-height:1.75;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:unset}.player-page .session-copy small{font-family:"AnjomanMax",Tahoma,sans-serif;font-size:10px;line-height:1.6}.player-page .session-duration{font-family:"AnjomanMax",Tahoma,sans-serif;font-size:10px;text-align:left;white-space:nowrap}}
 
 /* Private collection cards: visual progress */
 .progress-course-card .course-image{position:relative}

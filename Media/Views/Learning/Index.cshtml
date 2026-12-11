@@ -4,15 +4,31 @@
 @{
     ViewBag.Title = "دوره‌های من";
     var courses = Model.OrderByDescending(x => x.IsOwned).ThenByDescending(x => x.ID).ToList();
+    var totalCount = courses.Count;
     var activeCount = courses.Count(x => x.IsOwned);
+    var inactiveCount = totalCount - activeCount;
 }
+
+<section class="container learning-overview-hero" aria-labelledby="learning-overview-title">
+    <div class="learning-overview-content">
+        <span class="learning-overview-kicker">رسانه آموزشی مربی ایران</span>
+        <h1 id="learning-overview-title">ویدئوها و فایل‌های دوره‌های آموزشی مربی ایران</h1>
+        <p class="learning-overview-lead">بیش از <strong>۳۰۰ ساعت</strong> ویدئوی آموزشی بدنسازی و فیتنس و <strong>۲۰۰۰ صفحه</strong> کتاب و جزوه ورزشی</p>
+        <p class="learning-overview-subjects">آناتومی، فیزیولوژی، طراحی تمرین، آسیب‌شناسی، حرکات اصلاحی، تغذیه ورزشی، مکمل‌های بدنسازی و فیتنس، تمرینات دوران حجم و کات و ده‌ها موضوع تخصصی دیگر</p>
+        <div class="learning-overview-stats" aria-label="آمار دوره‌های آموزشی">
+            <div class="learning-stat total"><span>کل دوره‌های بارگذاری‌شده</span><strong>@totalCount</strong></div>
+            <div class="learning-stat active"><span>دوره‌های فعال برای شما</span><strong>@activeCount</strong></div>
+            <div class="learning-stat inactive"><span>دوره‌های غیرفعال</span><strong>@inactiveCount</strong></div>
+        </div>
+    </div>
+</section>
 
 <section class="container course-section learning-page learning-dashboard">
     <header class="learning-dashboard-heading">
         <div>
             <span class="section-eyebrow">پنل آموزشی من</span>
             <h1>دوره‌های من</h1>
-            <p>@activeCount دوره با دسترسی فعال</p>
+            <p>@activeCount دوره در حساب شما</p>
         </div>
     </header>
 
@@ -25,13 +41,22 @@
             <article class="course-card learning-card @(item.IsOwned ? "owned" : "not-owned")">
                 <div class="course-image learning-course-cover">
                     <img src="@(string.IsNullOrWhiteSpace(item.ImageUrl) ? Url.Content("~/Assets/images/img1.png") : Url.Content(item.ImageUrl))" alt="@item.Title" loading="lazy" />
-                    <span class="course-access-badge @(item.IsOwned ? "owned" : "demo")">@(item.IsOwned ? "✓ دسترسی فعال" : item.HasDemoVideos ? "دارای دموی رایگان" : "نیازمند خرید")</span>
+                    @if (!item.IsOwned)
+                    {
+                        <span class="course-access-crown" title="نیازمند تهیه دوره" aria-label="نیازمند تهیه دوره">
+                            <img src="@Url.Content("~/Assets/images/course-access-crown.png")" alt="" aria-hidden="true" />
+                        </span>
+                    }
                 </div>
                 <div class="course-card-body">
-                    <h3>@item.Title</h3>
+                    <h3 class="learning-course-title">@item.Title</h3>
                     <div class="course-content-meta">
-                        @if (item.HasVideos) { <span>@item.VideoCount جلسه</span> }
-                        @if (item.HasDocuments) { <span>@item.DocumentCount فایل و جزوه</span> }
+                        @if (!string.IsNullOrWhiteSpace(item.TeacherNameFa))
+                        {
+                            <span class="course-teacher"><span class="meta-icon" aria-hidden="true">●</span> مدرس: <strong>@item.TeacherNameFa</strong></span>
+                        }
+                        @if (item.HasVideos) { <span class="course-session-count"><span class="meta-icon" aria-hidden="true">▶</span> @item.VideoCount جلسه</span> }
+                        @if (item.HasDocuments) { <span class="course-document-count"><span class="meta-icon" aria-hidden="true">◆</span> @item.DocumentCount فایل و جزوه</span> }
                     </div>
                     @if (item.IsOwned && item.HasVideos)
                     {

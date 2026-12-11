@@ -21,7 +21,7 @@
             <thead><tr><th>کاور</th><th>#</th><th>دوره</th><th>عنوان</th><th>ترتیب</th><th>نوع</th><th>بازدید کل</th><th>وضعیت</th><th>لینک مستقیم</th><th></th></tr></thead>
             <tbody>
             @foreach (var item in Model.CourseVideos) {
-                <tr><td>@if (!string.IsNullOrWhiteSpace(item.PictureUrl)) { <img src="@Url.Content(item.PictureUrl)" style="width:80px;height:48px;object-fit:cover" /> }</td><td>@item.ID</td><td>@item.ProductName</td><td>@item.Title</td><td>@item.SortOrder</td><td>@(item.IsDemo ? "دمو" : "ویژه خریداران")</td><td>@item.VisitCount</td><td>@(item.Active ? "فعال" : "غیرفعال")</td><td><a class="btn btn-default btn-xs" target="_blank" href="https://morabiiran.com/media/courses/watch/@item.ProductId?sessionId=@item.ID">باز کردن / کپی لینک</a></td>
+                <tr><td>@if (!string.IsNullOrWhiteSpace(item.PictureUrl)) { <img src="@Url.Content(item.PictureUrl)" style="width:80px;height:48px;object-fit:cover" /> }</td><td>@item.ID</td><td>@item.ProductName</td><td>@item.Title</td><td>@item.SortOrder</td><td>@(item.IsDemo ? "دمو" : "ویژه خریداران")</td><td>@item.VisitCount</td><td>@(item.Active ? "فعال" : "غیرفعال")</td><td><button type="button" class="btn btn-default btn-xs js-copy-media-link" data-copy-url="https://morabiiran.com/media/w/@item.ID" title="کپی لینک در کلیپ‌بورد">کپی لینک</button></td>
                     <td><a class="btn btn-info btn-xs" href="@Url.Action("Visits", new { source = "course", id = item.ID })">گزارش مشاهده کاربران</a> | <a href="@Url.Action("CourseForm", new { id = item.ID })">ویرایش</a>
                         <form method="post" action="@Url.Action("DeleteCourse")" style="display:inline">@Html.AntiForgeryToken()<input type="hidden" name="id" value="@item.ID" /><button type="submit" class="btn btn-link" onclick="return confirm('این ویدئو حذف شود؟')">حذف</button></form>
                     </td></tr>
@@ -44,6 +44,44 @@
     <script>
         $(function () {
             $("#ProductId").attr("data-live-search", "true").selectpicker({ liveSearch: true, noneResultsText: "دوره‌ای پیدا نشد" });
+
+            $(document).on("click", ".js-copy-media-link", function () {
+                var button = this;
+                var url = button.getAttribute("data-copy-url");
+                var originalText = button.textContent;
+
+                function showResult(success) {
+                    button.textContent = success ? "کپی شد ✓" : "کپی نشد";
+                    button.classList.toggle("btn-success", success);
+                    button.classList.toggle("btn-danger", !success);
+                    button.classList.remove("btn-default");
+                    window.setTimeout(function () {
+                        button.textContent = originalText;
+                        button.classList.remove("btn-success", "btn-danger");
+                        button.classList.add("btn-default");
+                    }, 1800);
+                }
+
+                function fallbackCopy() {
+                    var textarea = document.createElement("textarea");
+                    textarea.value = url;
+                    textarea.setAttribute("readonly", "readonly");
+                    textarea.style.position = "fixed";
+                    textarea.style.opacity = "0";
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    var copied = false;
+                    try { copied = document.execCommand("copy"); } catch (e) { copied = false; }
+                    document.body.removeChild(textarea);
+                    showResult(copied);
+                }
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(url).then(function () { showResult(true); }, fallbackCopy);
+                } else {
+                    fallbackCopy();
+                }
+            });
         });
     </script>
 }

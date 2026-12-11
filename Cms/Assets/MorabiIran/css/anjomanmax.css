@@ -178,7 +178,7 @@ body.home .hero,
     }
 }
 
-.morabi-site-footer .newsletter form {
+.morabi-site-footer .newsletter-signup {
     width: min(620px, 100%) !important;
 }
 

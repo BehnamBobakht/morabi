@@ -26,7 +26,7 @@
                     @if (!string.IsNullOrEmpty(Message.Body))
                     {
                         <p class="alert alert-danger">
-                            @Message.Body
+                            @Message.Body.Replace("پیامک/ایمیل", "پیامک ")
                         </p>
                                                <p class="alert alert-warning">درصورت دریافت کد بر روی  <a href="@Url.Action("Login","Account",new {back= ViewBag.back})">ورود</a>کلیک کرده و شماره موبایل و رمز عبور جدید ارسال شده برایتان را وارد نمایید</p>
 											                          <p class="text-center"><a href="/login" class="btn secondary_btn mb-2">ورود</a></p>                       
@@ -35,10 +35,10 @@
                     }
                     <div class="form_box">
                         <form action="@Url.Action("forget","account")" method="post">
-                            <input name="mobile" class="form-control mb-3" type="text" placeholder="@Resource.Lang.Mobile ">
+                            <input name="mobile" class="form-control mb-3" type="text" placeholder="برای دریافت رمز عبور جدید شماره موبایل خود را وارد نمایید">
                             <input name="email" class="form-control mb-3 d-none" type="text" placeholder="@Resource.Lang.Email ">
                             <button class="btn primary_btn me-auto" type="submit">
-                                <span>@Resource.Lang.Submit </span>
+                                <span>دریافت رمز عبور جدید</span>
                             </button>
                         </form>
 

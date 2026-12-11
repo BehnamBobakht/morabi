@@ -9,10 +9,10 @@
     <h2>همین حالا عضو مربی ایران شوید.</h2>
     <p>برای اطلاع از دوره‌ها و تخفیف‌ها شماره موبایل خود را وارد نمایید.</p>
     </div>
-    <form>
-    <input type="tel" inputmode="numeric" autocomplete="tel" dir="rtl" placeholder="برای اطلاع از دوره‌ها و تخفیف‌ها شماره موبایل خود را وارد نمایید">
-    <button>عضویت ←</button>
-    </form>
+    <div class="newsletter-signup">
+    <input type="text" data-bind="value:viewModel.NewsLetter.Mobile" name="newsletterEmail"  autocomplete="tel" dir="rtl" placeholder="شماره موبایل خود را وارد نمایید">
+    <button type="button" codeprocess-action="newsletter-add">عضویت ←</button>
+    </div>
     </div>
     </section>
     <div class="morabi-footer-content">
@@ -22,7 +22,7 @@
             <a class="footer-logo-link" href="/">
                 <img class="site-logo" src="/assets/@BaseWebsite.WebsiteLabel/images/Logo-Morabi-Iran.png" alt="مربی ایران">
             </a>
-            <p>پایگاه تخصصی آموزش مربیگری بدنسازی و فیتنس برای ساختن نسل بعدی مربیان حرفه‌ای.</p>
+            <p>مربی ایران برگزار کننده دوره های مربیگری بدنسازی و فیتنس و آمادگی جسمانی ملی و بین المللی</p>
         </div>
         <div>
             <b>دوره‌ها</b>
@@ -38,7 +38,25 @@
             <a href="/post/page?poCategory=blog">مجله مربیگری</a>
             <a href="/page/news">اخبار</a>
 
-            
+
+        </div>
+        <div class="footer-contact-info">
+            <b>ارتباط با مربی ایران</b>
+            @if (!String.IsNullOrWhiteSpace(BaseContent.WebsiteDetail.Mobile))
+            {
+                <a class="footer-contact-row" href="tel:@BaseContent.WebsiteDetail.Mobile"><span>تماس</span><strong dir="rtl">@BaseContent.WebsiteDetail.Mobile.ToPersian()</strong></a>
+            }
+            @if (!String.IsNullOrWhiteSpace(BaseContent.WebsiteDetail.Address))
+            {
+                <address>@BaseContent.WebsiteDetail.Address</address>
+            }
+            <div class="footer-social-links" aria-label="شبکه‌های اجتماعی مربی ایران">
+                @if (!String.IsNullOrWhiteSpace(BaseContent.WebsiteDetail.Instagram)) { <a href="@BaseContent.WebsiteDetail.Instagram" target="_blank" rel="noopener" aria-label="اینستاگرام"><img class="footer-social-icon" src="@Url.Content("~/Assets/MorabiIran/images/social/Instagram.webp")" alt="" aria-hidden="true" /></a> }
+                @if (!String.IsNullOrWhiteSpace(BaseContent.WebsiteDetail.Telegram)) { <a href="@BaseContent.WebsiteDetail.Telegram" target="_blank" rel="noopener" aria-label="تلگرام"><img class="footer-social-icon" src="@Url.Content("~/Assets/MorabiIran/images/social/Tellgram.webp")" alt="" aria-hidden="true" /></a> }
+                @if (!String.IsNullOrWhiteSpace(BaseContent.WebsiteDetail.Aparat)) { <a href="@BaseContent.WebsiteDetail.Aparat" target="_blank" rel="noopener" aria-label="آپارات"><img class="footer-social-icon" src="@Url.Content("~/Assets/MorabiIran/images/social/Aparat.webp")" alt="" aria-hidden="true" /></a> }
+                @if (!String.IsNullOrWhiteSpace(BaseContent.WebsiteDetail.Youtube)) { <a href="@BaseContent.WebsiteDetail.Youtube" target="_blank" rel="noopener" aria-label="یوتیوب"><img class="footer-social-icon" src="@Url.Content("~/Assets/MorabiIran/images/social/Youtube.webp")" alt="" aria-hidden="true" /></a> }
+                <a href="https://ble.ir/morabiiran" target="_blank" rel="noopener" aria-label="بله"><img class="footer-social-icon" src="@Url.Content("~/Assets/MorabiIran/images/social/bale.webp")" alt="" aria-hidden="true" /></a>
+            </div>
         </div>
     </div>
     <div class="footer-bottom">
@@ -48,14 +66,7 @@
     </div>
 </footer>
 <div class="morabi-social-actions">
-<a class="floating-instagram" href="@BaseContent.WebsiteDetail.Instagram" aria-label="اینستاگرام مربی ایران">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="17.5" cy="6.5" r="1" class="social-fill" />
-    </svg>
-</a>
-<a class="floating-chat" href="@BaseContent.WebsiteDetail.Telegram" aria-label="پاسخ به سؤالات" title="پاسخ به سؤالات">
+<a class="floating-chat" href="https://t.me/mohammadqarusi" target="_blank" rel="noopener" aria-label="پاسخ به سؤالات" title="پاسخ به سؤالات">
     <span class="chat-pulse">
     </span>
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -80,12 +91,12 @@
 </nav>
 <div class="morabi-dock-menu-panel" id="morabi-dock-menu-panel" aria-hidden="true">
     <button type="button" class="morabi-dock-menu-close" aria-label="بستن منو">×</button>
-    <a href="/search/books">کتاب‌ها</a>
+    <a href="/">خانه</a>
+    <a href="/search/courses">ثبت نام دوره ها</a>
+     <a href="/search/books">کتاب‌ها</a>
     <a href="/media/learning">ویدئوهای دوره</a>
     <a href="/club/map?typeId=FIELD_CLUB_TEACHERS">سامانه مربیان</a>
-    <a href="/club/map?typeId=FIELD_CLUB_ATHENTES">سامانه ورزشکاران</a>
-    <a href="/club/map?typeId=FIELD_CLUB_OWNER">سامانه باشگاه‌ها</a>
-    <a href="/post/page?poCategory=blog">مجله مربیگری</a>
+
     <a href="/st/contactUs">تماس با ما</a>
     <a href="/st/aboutUs">درباره ما</a>
 </div>
@@ -100,19 +111,13 @@
             if (!dockMenuPanel) return;
             dockMenuPanel.classList.toggle('open', open);
             dockMenuPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
+            document.body.classList.toggle('morabi-dock-menu-open', open);
         }
         if (dockMenuButton) dockMenuButton.addEventListener('click', function (event) { event.preventDefault(); event.stopPropagation(); setDockMenu(!dockMenuPanel.classList.contains('open')); });
         if (dockMenuClose) dockMenuClose.addEventListener('click', function () { setDockMenu(false); });
         document.addEventListener('click', function (event) { if (dockMenuPanel && dockMenuPanel.classList.contains('open') && !dockMenuPanel.contains(event.target) && event.target !== dockMenuButton) setDockMenu(false); });
 
         var mobileChat = document.querySelector('.floating-chat');
-        if (mobileChat) mobileChat.addEventListener('click', function (event) {
-            if (!window.matchMedia('(max-width: 760px)').matches || mobileChat.classList.contains('is-open')) return;
-            event.preventDefault();
-            mobileChat.classList.add('is-open');
-            window.setTimeout(function () { mobileChat.classList.remove('is-open'); }, 3500);
-        });
-
         if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
 
         var dot = document.querySelector('.morabi-cursor-dot');

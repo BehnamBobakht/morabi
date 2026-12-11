@@ -296,19 +296,41 @@ namespace Panel.Areas.Store.Controllers
                 connection.Open();
                 foreach (var accountId in ids)
                 {
+                    var changed = false;
+                    var accessId = 0;
+                    string collectionTitle = null;
                     using (var command = new SqlCommand(
-                        @"IF EXISTS (SELECT 1 FROM dbo.VideoCollectionAccount WHERE VideoCollectionId=@CollectionId AND AccountId=@AccountId)
+                        @"DECLARE @Changed bit=0;
+                          IF EXISTS (SELECT 1 FROM dbo.VideoCollectionAccount WHERE VideoCollectionId=@CollectionId AND AccountId=@AccountId AND Active=0)
+                          BEGIN
                             UPDATE dbo.VideoCollectionAccount SET Active=1,AssignedBySiteUserId=@SiteUserId,AssignedDateTime=GETDATE()
-                            WHERE VideoCollectionId=@CollectionId AND AccountId=@AccountId
-                          ELSE
+                            WHERE VideoCollectionId=@CollectionId AND AccountId=@AccountId;
+                            SET @Changed=1;
+                          END
+                          ELSE IF NOT EXISTS (SELECT 1 FROM dbo.VideoCollectionAccount WHERE VideoCollectionId=@CollectionId AND AccountId=@AccountId)
+                          BEGIN
                             INSERT dbo.VideoCollectionAccount(VideoCollectionId,AccountId,AssignedBySiteUserId,Active)
-                            VALUES(@CollectionId,@AccountId,@SiteUserId,1)", connection))
+                            VALUES(@CollectionId,@AccountId,@SiteUserId,1);
+                            SET @Changed=1;
+                          END;
+                          SELECT @Changed Changed,vca.ID AccessId,c.Title CollectionTitle
+                          FROM dbo.VideoCollectionAccount vca
+                          INNER JOIN dbo.VideoCollection c ON c.ID=vca.VideoCollectionId
+                          WHERE vca.VideoCollectionId=@CollectionId AND vca.AccountId=@AccountId", connection))
                     {
                         command.Parameters.Add("@CollectionId", SqlDbType.Int).Value = collectionId;
                         command.Parameters.Add("@AccountId", SqlDbType.BigInt).Value = accountId;
                         command.Parameters.Add("@SiteUserId", SqlDbType.Int).Value =
                             siteUser == null ? (object)DBNull.Value : siteUser.ID;
-                        command.ExecuteNonQuery();
+                        using (var reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                changed = Convert.ToBoolean(reader["Changed"]);
+                                accessId = Convert.ToInt32(reader["AccessId"]);
+                                collectionTitle = Convert.ToString(reader["CollectionTitle"]);
+                            }
+                        }
                     }
                 }
             }

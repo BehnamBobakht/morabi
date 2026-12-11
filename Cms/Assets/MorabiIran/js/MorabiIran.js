@@ -77,7 +77,10 @@ function startAddToBasket() {
 function endAddToBasket() {
 
     if ($("#error").val() != 1 && $("#error").val() != "1") {
-        $("#go-to-cart").modal("show");
+        var $cartModal = $("#go-to-cart");
+        var cartModalScrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+        $cartModal.data("cart-modal-scroll-top", cartModalScrollTop).modal("show");
+        window.scrollTo(0, cartModalScrollTop);
     }
     $(".btn-cart").removeClass('pe-none');
 
@@ -575,7 +578,14 @@ function CityDropProfile() {
 function closeAddressModal() {
     $(".modal-add-address").modal("hide");
 }
-function showAddress() {
+function showAddress(event) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+    $('#addaddress_modal .address-form-error').addClass('d-none').empty();
+    $('#addaddress_modal .modal-body').scrollTop(0);
     viewModel.Account.Addresses.Item.NameFamily("");
     viewModel.Account.Addresses.Item.Mobile("");
     viewModel.Account.Addresses.Item.Phone("");
@@ -589,7 +599,8 @@ function showAddress() {
     viewModel.Account.Addresses.Item.StateId(0);
     viewModel.Account.Addresses.Item.CityId(0);
     GetCityByStateIdAdress(0);
-    $('#addaddress_modal').modal('show');
+    $('#addaddress_modal').data('address-scroll-top', scrollTop).modal('show');
+    window.scrollTo(0, scrollTop);
 }
 function showAddressBasket() {
     viewModel.Account.Addresses.Item.NameFamily("");

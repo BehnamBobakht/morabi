@@ -7258,7 +7258,7 @@ font-size: 160%;
 .morabi-site-footer .newsletter span { color: #e7b74e; font-size: 9px; }
 .morabi-site-footer .newsletter h2 { margin: 3px 0; font-size: 29px; }
 .morabi-site-footer .newsletter p { margin: 0; color: #8f958e; font-size: 9px; }
-.morabi-site-footer .newsletter form {
+.morabi-site-footer .newsletter-signup {
     width: min(440px, 100%);
     height: 52px;
     padding: 5px;
@@ -7297,10 +7297,10 @@ font-size: 160%;
         display: block;
         text-align: center;
     }
-    .morabi-site-footer .newsletter form { margin: 22px auto 0; }
+    .morabi-site-footer .newsletter-signup { margin: 22px auto 0; }
 }
 @media (max-width: 430px) {
-    .morabi-site-footer .newsletter form { height: auto; display: block; }
+    .morabi-site-footer .newsletter-signup { height: auto; display: block; }
     .morabi-site-footer .newsletter input,
     .morabi-site-footer .newsletter button { width: 100%; height: 48px; }
     .morabi-site-footer .newsletter button { margin-top: 8px; }
@@ -7384,7 +7384,7 @@ font-size: 160%;
         gap: 24px 16px;
     }
     .morabi-site-footer .footer-brand { grid-column: 1 / -1; }
-    .morabi-site-footer .newsletter form,
+    .morabi-site-footer .newsletter-signup,
     .morabi-site-footer .newsletter input { box-sizing: border-box; }
     a.floating-chat,
     a.floating-instagram {

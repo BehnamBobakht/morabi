@@ -29,6 +29,7 @@ namespace Media.Models
     {
         public int OwnerId { get; set; }
         public string OwnerTitle { get; set; }
+        public string OwnerImageUrl { get; set; }
         public MediaSessionViewModel Current { get; set; }
         public IList<MediaSessionViewModel> Sessions { get; set; }
         public string StreamUrl { get; set; }

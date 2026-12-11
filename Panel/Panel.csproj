@@ -41,7 +41,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <IntermediateOutputPath>C:\Users\HP\AppData\Local\Temp\vsF4D3.tmp\Debug\</IntermediateOutputPath>
+    <IntermediateOutputPath>obj\Debug\</IntermediateOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -50,7 +50,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <IntermediateOutputPath>C:\Users\HP\AppData\Local\Temp\vsF4D3.tmp\Release\</IntermediateOutputPath>
+    <IntermediateOutputPath>obj\Release\</IntermediateOutputPath>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="ClosedXML, Version=0.95.4.0, Culture=neutral, processorArchitecture=MSIL">
@@ -2417,6 +2417,7 @@
     <Compile Include="Areas\Setting\Controllers\NotificationController.cs" />
     <Compile Include="Areas\Setting\Controllers\PermissionController.cs" />
     <Compile Include="Areas\Content\Controllers\PostController.cs" />
+    <Compile Include="Areas\Content\Controllers\CoachingContentController.cs" />
     <Compile Include="Areas\Setting\Controllers\SmsSettingController.cs" />
     <Compile Include="Areas\Email\Controllers\ComposeController.cs" />
     <Compile Include="Areas\Email\Controllers\InboxController.cs" />
@@ -2439,11 +2440,14 @@
     <Compile Include="Areas\Store\Controllers\DiscountController.cs" />
     <Compile Include="Areas\Store\Controllers\PriceRangeController.cs" />
     <Compile Include="Areas\Store\Controllers\ProductController.cs" />
+    <Compile Include="Areas\Store\Controllers\CertificateController.cs" />
     <Compile Include="Areas\Store\Controllers\MediaEnrollmentController.cs" />
     <Compile Include="Areas\Store\Controllers\MediaVideoController.cs" />
       <Compile Include="Areas\Store\Controllers\CourseDocumentController.cs" />
       <Compile Include="Areas\Store\Models\CourseDocumentModels.cs" />
     <Compile Include="Areas\Store\Models\MediaVideoModels.cs" />
+    <Compile Include="Areas\Store\Models\CertificateModels.cs" />
+    <Compile Include="Areas\Content\Models\CoachingContentModels.cs" />
     <Compile Include="Areas\Store\Controllers\ProductCategoryCompanyController.cs" />
     <Compile Include="Areas\Store\Controllers\ProductCompanyController.cs" />
     <Compile Include="Areas\Store\Controllers\SmartOfferAnswerController.cs" />
@@ -2701,6 +2705,10 @@
     <Content Include="Areas\Content\Views\Post\Edit.cshtml" />
     <Content Include="Areas\Content\Views\Post\Details.cshtml" />
     <Content Include="Areas\Content\Views\Post\Delete.cshtml" />
+    <Content Include="Areas\Content\Views\CoachingContent\Index.cshtml" />
+    <Content Include="Areas\Content\Views\CoachingContent\Create.cshtml" />
+    <Content Include="Areas\Content\Views\CoachingContent\Edit.cshtml" />
+    <Content Include="Areas\Content\Views\CoachingContent\_Form.cshtml" />
     <Content Include="Areas\Content\Views\Menu\Index.cshtml" />
     <Content Include="Areas\Content\Views\Menu\Create.cshtml" />
     <Content Include="Views\Shared\ErrorLayout.cshtml" />
@@ -3329,6 +3337,7 @@
     <Content Include="Areas\Crm\Views\PaymentExame\Index.cshtml" />
     <Content Include="Areas\Store\Views\Product\InterUser.cshtml" />
     <Content Include="Areas\Store\Views\MediaEnrollment\Index.cshtml" />
+    <Content Include="Areas\Store\Views\Certificate\Index.cshtml" />
     <Content Include="Areas\Store\Views\MediaVideo\Index.cshtml" />
     <Content Include="Areas\Store\Views\MediaVideo\CourseForm.cshtml" />
     <Content Include="Areas\Store\Views\MediaVideo\CollectionForm.cshtml" />

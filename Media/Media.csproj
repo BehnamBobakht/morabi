@@ -137,6 +137,7 @@
     <Content Include="Global.asax" />
     <Content Include="packages.config" />
     <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\NationalCodeLogin.cshtml" />
     <Content Include="Views\Account\Register.cshtml" />
     <Content Include="Views\Checkout\Index.cshtml" />
     <Content Include="Views\Payment\Result.cshtml" />

@@ -802,16 +802,22 @@ namespace DataLayer.Base
                     BaseSms.SaveNewSms(_context, BaseContent.WebsiteDetail.Mobile, Enum_SmsType.PAYMENT_SUCCESS, smsbody, smstoken_1, smstoken_2, smstoken_3);
                     //SendSmsCustomer
                     smsbody = string.Format(Resource.Pattern.SmsCustomerOrderSuccess, BaseContent.WebsiteDetail.Title, payment.RefNumber);
-                    if (parentOrder.Account == null)
+                    var customerAccount = parentOrder.Account ?? _context.Account.GetById(parentOrder.AccountId);
+                    var purchasedCourses = parentOrder.AccountOrder1
+                        .SelectMany(order => order.AccountOrderProduct)
+                        .Select(orderProduct => orderProduct.Product)
+                        .Where(product => product != null && product.ProductTypeId == 2)
+                        .GroupBy(product => product.ID)
+                        .Select(group => group.First())
+                        .ToList();
+                    if (purchasedCourses.Any())
                     {
-                        var ACCOUNT = _context.Account.GetById(parentOrder.AccountId);
-                        BaseSms.SaveNewSms(_context, ACCOUNT.Mobile, Enum_SmsType.PAYMENT_SUCCESS, smsbody, smstoken_1, smstoken_2, smstoken_3);
-
+                        foreach (var course in purchasedCourses)
+                            BaseSms.SaveCourseEnrollmentSms(_context, customerAccount, course, payment.RefNumber);
                     }
-                    else
+                    else if (customerAccount != null)
                     {
-                        BaseSms.SaveNewSms(_context, parentOrder.Account.Mobile, Enum_SmsType.PAYMENT_SUCCESS, smsbody, smstoken_1, smstoken_2, smstoken_3);
-
+                        BaseSms.SaveNewSms(_context, customerAccount.Mobile, Enum_SmsType.PAYMENT_SUCCESS, smsbody, smstoken_1, smstoken_2, smstoken_3);
                     }
                     var emailBody = string.Format(Resource.Pattern.SmsCustomerOrderSuccess, BaseContent.WebsiteDetail.Title, payment.RefNumber);
                     //BaseSms.SaveNewSms(_context, parentOrder.Account.Mobile, Enum_SmsType.PAYMENT_SUCCESS, smsbody, smstoken_1, smstoken_2, smstoken_3);

@@ -1,0 +1,30 @@
+﻿@using DataLayer.Base
+@{
+    TempData["Title"] = "ورود با کد ملی";
+    Layout = "~/Views/" + BaseWebsite.WebsiteLabel + "/Shared/_Layout.cshtml";
+    var back = ViewBag.back as string ?? "/";
+    TempData["noIndex"] = true;
+    TempData["noFollow"] = true;
+}
+<section class="cms-auth-page">
+    <div class="cms-auth-card">
+        <div class="cms-auth-brand">
+            <span>ورود بدون رمز عبور</span>
+            <h1>ورود با کد ملی</h1>
+            <p>شماره موبایل و کد ملی ثبت‌شده در حساب خود را وارد کنید.</p>
+        </div>
+        @using (Html.BeginForm("NationalCodeLogin", "Account", FormMethod.Post, new { @class = "cms-auth-form" }))
+        {
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="back" value="@back" />
+            if (ViewBag.Error != null) { <div class="cms-auth-error">@ViewBag.Error</div> }
+            <label for="mobile">شماره موبایل</label>
+            <input class="cms-auth-input cms-ltr-input" id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="09xxxxxxxxx" required />
+            <label for="nationalCode">کد ملی</label>
+            <input class="cms-auth-input cms-ltr-input" id="nationalCode" name="nationalCode" type="text" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="کد ملی ۱۰ رقمی" required />
+            <label class="cms-auth-remember"><input type="checkbox" name="remember" value="true" checked /> مرا به خاطر بسپار</label>
+            <button class="cms-auth-submit text-center" type="submit">ورود به حساب</button>
+        }
+        <p class="cms-auth-switch"><a href="@Url.RouteUrl("Login",new{back=back})">ورود با رمز عبور</a> <span>|</span> <a href="@Url.RouteUrl("Forget",new{back=back})">فراموشی رمز عبور</a></p>
+    </div>
+</section>
