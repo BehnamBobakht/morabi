@@ -64,6 +64,8 @@
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\CertificateController.cs" />
+    <Compile Include="Controllers\ContactController.cs" />
+    <Compile Include="Controllers\FeatureContentController.cs" />
     <Compile Include="Controllers\CoachingContentController.cs" />
     <Compile Include="Infrastructure\CoachingApiClient.cs" />
     <Compile Include="Models\CoachingViewModels.cs" />
@@ -77,6 +79,8 @@
     <Content Include="Global.asax" />
     <Content Include="packages.config" />
     <Content Include="Views\Certificate\Index.cshtml" />
+    <Content Include="Views\Contact\Index.cshtml" />
+    <Content Include="Views\Shared\FeatureContent.cshtml" />
     <Content Include="Views\CoachingContent\Index.cshtml" />
     <Content Include="Views\CoachingContent\Details.cshtml" />
     <Content Include="Views\CoachingContent\Courses.cshtml" />

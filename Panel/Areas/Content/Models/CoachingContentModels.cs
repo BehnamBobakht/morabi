@@ -12,7 +12,13 @@ namespace Panel.Areas.Content.Models
         Collaborations = 3,
         Slider = 4,
         CertificateTypes = 5,
-        AboutUs = 6
+        AboutUs = 6,
+        [Display(Name = "فرصت‌های شغلی")]
+        CareerOpportunities = 7,
+        [Display(Name = "چرا Coaches Malaysia؟")]
+        WhyChooseCoachesMalaysia = 8,
+        [Display(Name = "اسلایدر موبایل")]
+        MobileSlider = 9
     }
 
     public static class CoachingContentCategories
@@ -33,7 +39,13 @@ namespace Panel.Areas.Content.Models
                     return "انواع گواهینامه‌ها";
                 case CoachingContentCategory.AboutUs:
                     return "درباره ما";
-                default:
+            case CoachingContentCategory.CareerOpportunities:
+                return "فرصت‌های شغلی";
+            case CoachingContentCategory.WhyChooseCoachesMalaysia:
+                return "چرا Coaches Malaysia؟";
+            case CoachingContentCategory.MobileSlider:
+                return "اسلایدر موبایل";
+            default:
                     return "نامشخص";
             }
         }
@@ -44,7 +56,7 @@ namespace Panel.Areas.Content.Models
             if (includeAll)
                 items.Add(new SelectListItem { Value = string.Empty, Text = "همه دسته‌بندی‌ها", Selected = !selected.HasValue });
 
-            for (byte id = 1; id <= 6; id++)
+            for (byte id = 1; id <= 9; id++)
             {
                 items.Add(new SelectListItem
                 {
@@ -63,7 +75,7 @@ namespace Panel.Areas.Content.Models
         public int? PictureId { get; set; }
         public string PictureUrl { get; set; }
 
-        [Range(1, 6, ErrorMessage = "دسته‌بندی را انتخاب کنید.")]
+        [Range(1, 9, ErrorMessage = "دسته‌بندی را انتخاب کنید.")]
         public byte CategoryId { get; set; }
 
         [Required(ErrorMessage = "عنوان الزامی است.")]

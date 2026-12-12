@@ -16,8 +16,8 @@ namespace Cms.Controllers.Api
         public ApiResult List(byte? categoryId = null, string search = null, int pageIndex = 1, int pageSize = 20)
         {
             if (!CoachingApiSecurity.IsAuthorized(Request)) return ApiResponse.CreateInvalidKeyResult();
-            if (categoryId.HasValue && (categoryId.Value < 1 || categoryId.Value > 6))
-                return CreateError("دسته‌بندی باید یکی از مقادیر ۱ تا ۶ باشد.");
+            if (categoryId.HasValue && (categoryId.Value < 1 || categoryId.Value > 9))
+                return CreateError("دسته‌بندی باید یکی از مقادیر ۱ تا ۹ باشد.");
 
             pageIndex = Math.Max(1, pageIndex);
             pageSize = Math.Max(1, Math.Min(100, pageSize));
@@ -103,7 +103,7 @@ WHERE (@CategoryId IS NULL OR cc.CategoryId=@CategoryId)
             {
                 command.CommandText = @"
 SELECT cc.ID,cc.PictureId,cc.CategoryId,cc.Title,
-       cc.ShortDescription,CAST(NULL AS nvarchar(max)) LongDescription,
+       cc.ShortDescription,cc.LongDescription,
        cc.CreateDateTime,cc.UpdateDateTime,
        REPLACE(pic.Url,'SYSTEM_TYPE_PANEL','/panel') PictureUrl
 FROM dbo.CoachingContent cc
@@ -117,7 +117,7 @@ OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;";
                 command.Parameters.Add("@Skip", SqlDbType.Int).Value = (pageIndex - 1) * pageSize;
                 command.Parameters.Add("@Take", SqlDbType.Int).Value = pageSize;
                 using (var reader = command.ExecuteReader())
-                    while (reader.Read()) items.Add(ReadItem(reader, false));
+                    while (reader.Read()) items.Add(ReadItem(reader, true));
             }
             return items;
         }

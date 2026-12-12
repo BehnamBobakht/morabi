@@ -21,13 +21,15 @@ namespace Coaching.Controllers
                 var futureTask = _api.GetContentsAsync(2, null, 1, 100);
                 var partnersTask = _api.GetContentsAsync(3, null, 1, 100);
                 var slidersTask = _api.GetContentsAsync(4, null, 1, 100);
+                var mobileSlidersTask = _api.GetContentsAsync(9, null, 1, 100);
                 var certificatesTask = _api.GetContentsAsync(5, null, 1, 100);
-                await Task.WhenAll(heldTask, futureTask, partnersTask, slidersTask, certificatesTask);
+                await Task.WhenAll(heldTask, futureTask, partnersTask, slidersTask, mobileSlidersTask, certificatesTask);
 
                 model.HeldCourses = heldTask.Result.Items.ToList();
                 model.FutureCourses = futureTask.Result.Items.ToList();
                 model.Partners = partnersTask.Result.Items.ToList();
                 model.Sliders = slidersTask.Result.Items.ToList();
+                model.MobileSliders = mobileSlidersTask.Result.Items.ToList();
                 model.CertificateTypes = certificatesTask.Result.Items.ToList();
             }
             catch (Exception exception) { model.Error = exception.Message; }
@@ -41,7 +43,7 @@ namespace Coaching.Controllers
             try
             {
                 var model = await _api.GetContentAsync(id);
-                if (model == null || (model.CategoryId != 1 && model.CategoryId != 2)) return HttpNotFound();
+                if (model == null || (model.CategoryId != 1 && model.CategoryId != 2 && model.CategoryId != 5)) return HttpNotFound();
                 return View(model);
             }
             catch { return HttpNotFound(); }

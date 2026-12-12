@@ -187,5 +187,24 @@
             </div>
         </div>
     </div>
+    <style>
+        body.profile-edit-open{overflow:hidden!important}
+        body.profile-edit-open .modal-backdrop,body.profile-edit-open [class*="modal-backdrop"]{z-index:2147483645!important;pointer-events:auto!important}
+        .profile-edit-modal-only{position:fixed!important;inset:0!important;z-index:2147483646!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:20px!important;pointer-events:auto!important;opacity:1!important}
+        .profile-edit-modal-only .modal-dialog,.profile-edit-modal-only .modal-content{z-index:2147483647!important;pointer-events:auto!important;opacity:1!important}
+        .profile-edit-modal-only.in,.profile-edit-modal-only.show{display:flex!important}
+        .profile-edit-modal-only .modal-dialog,.profile-edit-modal-only.modal-dialog{position:relative!important;inset:auto!important;transform:none!important;margin:0 auto!important;width:min(1380px,calc(100vw - 40px))!important;max-width:1380px!important}
+        .profile-edit-modal-only .modal-content,.profile-edit-modal-only.modal-content{display:flex!important;flex-direction:column!important;max-height:calc(100vh - 40px)!important;overflow:hidden!important}
+        .profile-edit-modal-only .modal-body{flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain}
+        @@media(max-width:767px){.profile-edit-modal-only{align-items:flex-start!important;padding:10px!important}.profile-edit-modal-only .modal-content,.profile-edit-modal-only.modal-content{max-height:calc(100vh - 20px)!important}}
+    </style>
+    <script>
+        (function(){
+            var scrollTop=0,profileModal=null;
+            function wire(){var titles=document.querySelectorAll('.modal-title,.modal h1,.modal h2,.modal h3,.modal h4,[role="dialog"] h1,[role="dialog"] h2,[role="dialog"] h3');for(var i=0;i<titles.length;i++)if((titles[i].textContent||'').indexOf('ویرایش حساب کاربری')>-1){profileModal=titles[i].closest('.modal')||titles[i].closest('[role="dialog"]');if(profileModal){profileModal.classList.add('profile-edit-modal-only');if(window.jQuery)jQuery(profileModal).off('.profileEdit').on('show.bs.modal.profileEdit',function(){scrollTop=window.pageYOffset||document.documentElement.scrollTop||0;document.body.classList.add('profile-edit-open');}).on('shown.bs.modal.profileEdit',function(){window.scrollTo(0,scrollTop);}).on('hidden.bs.modal.profileEdit',function(){document.body.classList.remove('profile-edit-open');window.scrollTo(0,scrollTop);});break;}}}
+            document.addEventListener('click',function(event){var trigger=event.target.closest('a,button');if(!trigger)return;var text=trigger.textContent||'',href=trigger.getAttribute('href')||'';if(text.indexOf('ویرایش حساب کاربری')>-1||/editprofile/i.test(href)){scrollTop=window.pageYOffset||document.documentElement.scrollTop||0;event.preventDefault();setTimeout(function(){wire();window.scrollTo(0,scrollTop);},0);}},true);
+            if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else setTimeout(wire,0);
+        }());
+    </script>
 </div>
 @Html.Partial("~/Views/" + DataLayer.Base.BaseWebsite.WebsiteLabel + "/Modal/ModalLoading.cshtml")

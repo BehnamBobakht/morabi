@@ -1,4 +1,4 @@
-@model Panel.Areas.Content.Models.CoachingContentFormModel
+﻿@model Panel.Areas.Content.Models.CoachingContentFormModel
 @{
     ViewBag.Title = "ثبت محتوا سایت کوچینگ";
     Layout = "~/Views/Shared/Layout.cshtml";
@@ -43,7 +43,7 @@
             FormMethod.Post, new { enctype = "multipart/form-data", autocomplete = "off" }))
         {
             @Html.AntiForgeryToken()
-            @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                @Html.ValidationSummary(false, "", new { @class = "alert alert-danger" })
             @Html.Partial("_Form", Model)
         }
     </div>

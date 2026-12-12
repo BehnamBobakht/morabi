@@ -9,6 +9,7 @@ using System.Data;
 using System.Data.EntityClient;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Globalization;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 using System.Web;
@@ -259,6 +260,7 @@ ORDER BY a.ID DESC;";
             int? accountId, int? productId, string firstName, string lastName, int? pictureId,
             string title, string code, DateTime date, byte mode, int? siteUserId)
         {
+            date = NormalizeCertificateDate(date);
             using (var command = connection.CreateCommand())
             {
                 command.Transaction = transaction;
@@ -318,6 +320,7 @@ WHERE a.ID=@ID AND ISNULL(a.Deleted,0)=0;";
         private static bool CertificateIdentityExists(SqlConnection connection, SqlTransaction transaction,
             int accountId, int? productId, string title, DateTime date)
         {
+            date = NormalizeCertificateDate(date);
             using (var command = connection.CreateCommand())
             {
                 command.Transaction = transaction;
@@ -334,6 +337,13 @@ SELECT CASE WHEN EXISTS(
                 command.Parameters.Add("@Date", SqlDbType.Date).Value = date.Date;
                 return Convert.ToBoolean(command.ExecuteScalar());
             }
+        }
+
+        private static DateTime NormalizeCertificateDate(DateTime value)
+        {
+            if (value.Year <= 2100) return value.Date;
+            var calendar = new PersianCalendar();
+            return new DateTime(calendar.GetYear(value), calendar.GetMonth(value), calendar.GetDayOfMonth(value));
         }
 
         private static IEnumerable<int> GetCourseBuyerIds(SqlConnection connection, int productId)

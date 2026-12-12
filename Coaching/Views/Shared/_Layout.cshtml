@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewBag.Title | مربی ایران</title>
+    <title>@ViewBag.Title </title>
     <link rel="stylesheet" href="~/Assets/css/anjomanmax.css" />
     <link rel="stylesheet" href="~/Assets/css/coaching.css" />
     <link rel="stylesheet" href="~/Assets/css/coaching-home.css" />
@@ -12,10 +12,32 @@
     <link rel="stylesheet" href="~/Assets/css/coaching-header-fix.css" />
     <link rel="stylesheet" href="~/Assets/css/coaching-detail.css" />
     <style id="coaching-responsive-fixes">
-        .coaching-mobile-menu-button{display:none;border:0;background:#adff00;color:#111;width:44px;height:44px;border-radius:10px;font-size:25px;font-weight:900;line-height:1;cursor:pointer}
-        body>footer:not(.coaching-global-footer){display:none!important}
-        .coaching-global-footer{display:block!important;background:#151816;color:#fff;padding:48px 24px;margin-top:55px}
-        .coaching-global-footer__inner{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.35fr repeat(3,1fr);gap:38px;align-items:start}
+        :root{--coaching-navy:#263f5d;--coaching-navy-dark:#1d324c;--coaching-red:#ad303d;--coaching-red-dark:#912633}
+        html,body,button,input,textarea,select,option,table,th,td,a,p,span,label,h1,h2,h3,h4,h5,h6{font-family:"Anjoman","AnjomanMax","Anjoman Max",Arial,sans-serif!important}
+        body{color:var(--coaching-navy)}
+        .hero-content a,.hero-copy a,.hero-cta,.primary-button,.cta-button,.certificate-link,.registered-certificates-link,[class*="explore"]{background:var(--coaching-red)!important;color:#fff!important;border-color:var(--coaching-red)!important}
+        .hero-content a:hover,.hero-copy a:hover,.hero-cta:hover,.primary-button:hover,.cta-button:hover,.certificate-link:hover,.registered-certificates-link:hover,[class*="explore"]:hover{background:var(--coaching-red-dark)!important;color:#fff!important}
+        .section-title:before,.section-heading:before,[class*="section-title"]:before,[class*="section-heading"]:before{background:var(--coaching-red)!important}
+        .slider-arrow,.carousel-arrow,[class*="slider-prev"],[class*="slider-next"],.swiper-button-prev,.swiper-button-next{background:var(--coaching-red)!important;color:#fff!important;border-color:var(--coaching-red)!important}
+        .course-card:after,.course-card h3:after,[class*="course-card"] h2:after,[class*="course-card"] h3:after{background:var(--coaching-red)!important}
+        [class*="hero"] h1 em,[class*="hero"] h1 span,[class*="accent-text"],[class*="highlight-text"]{color:var(--coaching-red)!important}
+        [class*="badge"],[class*="kicker"],[class*="eyebrow"]{background:var(--coaching-red)!important;color:#fff!important;border-color:var(--coaching-red)!important}
+        main a:not(.contact-card):not(.primary-button):not(.cta-button):hover{color:var(--coaching-red)!important}
+        main a[class*="back"]:hover,main [class*="back-to"]:hover,.course-detail a[href*="courses"]:hover{background:var(--coaching-red-dark)!important;border-color:var(--coaching-red-dark)!important;color:#fff!important;box-shadow:0 10px 24px rgba(145,38,51,.24)!important}
+        input:focus,textarea:focus,select:focus{border-color:var(--coaching-red)!important;box-shadow:0 0 0 3px rgba(173,48,61,.12)!important;outline:0!important}
+        ::selection{background:var(--coaching-red);color:#fff}
+        header nav a:hover,header nav a.active,header nav a[aria-current="page"]{color:var(--coaching-red)!important;border-color:var(--coaching-red)!important}
+        header nav .coaching-extra-link{white-space:nowrap!important;font-size:clamp(12px,1.05vw,16px)!important}
+        header nav a:before,header nav a:after{background-color:var(--coaching-red)!important;border-color:var(--coaching-red)!important}
+        header a[href*="ertificate"],header [class*="certificate"],header [class*="Certificate"]{background:var(--coaching-red)!important;color:#fff!important;border-color:var(--coaching-red)!important}
+        header a[href*="ertificate"]:hover,header [class*="certificate"]:hover{background:var(--coaching-red-dark)!important;color:#fff!important}
+        .coaching-phone-number,.coaching-whatsapp-number,.coaching-phone-number bdi,.coaching-whatsapp-number bdi{direction:ltr!important;unicode-bidi:isolate!important;font-family:"Anjoman","AnjomanMax",Arial,sans-serif!important;font-feature-settings:"ss01" 0,"ss02" 0!important;font-variant-numeric:lining-nums!important}
+        .coaching-mobile-menu-button{display:none;border:0;background:var(--coaching-red);color:#fff;width:44px;height:44px;border-radius:10px;font-size:25px;font-weight:900;line-height:1;cursor:pointer}
+        footer:not(.coaching-global-footer),.site-footer:not(.coaching-global-footer),.home-footer:not(.coaching-global-footer),.main-footer:not(.coaching-global-footer){display:none!important}
+        body main h1:before,body main h1:after,body main h2:before,body main h2:after,body main h3:before,body main h3:after,body main [class*="title"]:before,body main [class*="title"]:after,body main [class*="heading"]:before,body main [class*="heading"]:after{background-color:var(--coaching-red)!important;border-color:var(--coaching-red)!important}
+        body button[class*="arrow"],body [class*="slider"] button,body [class*="carousel"] button,body a[href*="ertificate"]{background-color:var(--coaching-red)!important;border-color:var(--coaching-red)!important;color:#fff!important}
+        .coaching-global-footer{display:block!important;background:var(--coaching-navy-dark);color:#fff;padding:48px 24px;margin-top:55px;border-top:5px solid var(--coaching-red)}
+        .coaching-global-footer__inner{width:min(1180px,100%);margin:auto;display:grid;grid-template-columns:1.35fr repeat(2,1fr);gap:38px;align-items:start}
         .coaching-global-footer__brand img{display:block;width:190px;max-width:100%;height:auto;margin-bottom:14px}.coaching-global-footer__brand p{margin:0;color:#ddd}
         .coaching-global-footer h3{margin:0 0 16px;color:#fff}.coaching-global-footer a{display:block;width:max-content;max-width:100%;margin:0 0 9px;color:#eee!important;text-decoration:none!important}.coaching-global-footer a:hover{color:#adff00!important}
         @@media (min-width:769px){.course-detail-title,.course-detail h1,.course-details h1,.content-detail h1,[class*="detail"] h1{white-space:nowrap!important;font-size:clamp(32px,3.8vw,60px)!important}}
@@ -24,7 +46,7 @@
             header nav.coaching-mobile-nav{display:none!important;position:absolute!important;z-index:1000;top:100%;left:16px;right:16px;padding:12px!important;background:#151816!important;border-radius:12px!important;box-shadow:0 16px 35px rgba(0,0,0,.25)!important;flex-direction:column!important;gap:4px!important}
             header nav.coaching-mobile-nav.is-open{display:flex!important}
             header nav.coaching-mobile-nav a{display:block!important;padding:11px 14px!important;color:#fff!important;text-decoration:none!important;border-radius:8px!important;text-align:left!important}
-            header nav.coaching-mobile-nav a:hover{color:#111!important;background:#adff00!important}
+            header nav.coaching-mobile-nav a:hover{color:#fff!important;background:var(--coaching-red)!important}
             header{position:relative!important}
             .course-slider-track,.courses-slider-track,.coaching-slider-track,.partner-slider-track,.partners-slider-track,[class*="slider-track"],.swiper-wrapper{grid-auto-columns:100%!important}
             .course-slider-track>* ,.courses-slider-track>* ,.coaching-slider-track>* ,.partner-slider-track>* ,.partners-slider-track>* ,[class*="slider-track"]>* ,.swiper-slide{flex:0 0 100%!important;width:100%!important;max-width:100%!important}
@@ -33,7 +55,7 @@
             footer h3,footer h4{font-size:13px!important;white-space:nowrap!important}
             footer a,footer p{font-size:11px!important;overflow-wrap:anywhere!important}
             .coaching-global-footer{padding:34px 12px;margin-top:35px;overflow:hidden}
-            .coaching-global-footer__inner{grid-template-columns:minmax(0,.72fr) minmax(0,1.08fr) minmax(0,1.55fr)!important;gap:8px!important;width:100%!important}
+            .coaching-global-footer__inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;width:100%!important}
             .coaching-global-footer__inner>div{min-width:0!important}
             .coaching-global-footer__brand{grid-column:1/-1!important;text-align:center}.coaching-global-footer__brand img{width:145px;margin:0 auto 10px}.coaching-global-footer__brand p{font-size:12px!important}
             .coaching-global-footer__social>div{display:flex;gap:4px;align-items:center;white-space:nowrap}.coaching-global-footer__social a{font-size:9px!important;margin:0!important;letter-spacing:-.25px!important}
@@ -67,15 +89,15 @@
                 <a href="@Url.Content("~/")">Home</a>
                 <a href="@Url.Action("Courses", "CoachingContent")">Courses</a>
                 <a href="@Url.Action("About", "CoachingContent")">About</a>
+                <a href="@Url.Action("Index", "Contact")">Contact Us</a>
+                <a href="@Url.Action("Index", "CareerOpportunities")">Career Opportunities</a>
+                <a href="@Url.Action("Index", "WhyChooseUs")">Why Choose Coaches Malaysia?</a>
+
             </div>
             <div>
                 <h3>Contact</h3>
-                <a href="tel:+989198780458">+98 919 878 0458</a>
-                <a href="mailto:info@morabiiran.com">info@morabiiran.com</a>
-            </div>
-            <div class="coaching-global-footer__social">
-                <h3>Follow Us</h3>
-                <div><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">Telegram</a></div>
+                <a href="tel:+601123989148">+60 11-2398 9148</a>
+                <a href="mailto:coachesmalaysia@gmail.com">coachesmalaysia@gmail.com</a>
             </div>
         </div>
     </footer>
@@ -90,7 +112,83 @@
                 }
             }
             var header = document.querySelector('header');
+            var oldEmailItems = document.querySelectorAll('a[href^="mailto:info@@morabiiran.com"],a[href^="mailto:hello@@"],span');
+            for (var emailIndex = 0; emailIndex < oldEmailItems.length; emailIndex++) {
+                var emailItem = oldEmailItems[emailIndex], emailText = emailItem.textContent || '';
+                if (emailText.indexOf('info@@morabiiran.com') !== -1 || emailText.indexOf('hello@@') !== -1) {
+                    if (emailItem.tagName === 'A') {
+                        emailItem.href = 'https://wa.me/601123989148';
+                        emailItem.target = '_blank';
+                        emailItem.rel = 'noopener';
+                    }
+                    emailItem.classList.add('coaching-whatsapp-number');
+                    emailItem.textContent = 'WhatsApp: +60 11-2398 9148';
+                }
+            }
+            var phoneItems = document.querySelectorAll('a[href^="tel:"]');
+            for (var phoneIndex = 0; phoneIndex < phoneItems.length; phoneIndex++) {
+                phoneItems[phoneIndex].href = 'tel:+601123989148';
+                phoneItems[phoneIndex].classList.add('coaching-phone-number');
+                phoneItems[phoneIndex].textContent = 'Phone: +60 11-2398 9148';
+            }
+            var oldPhoneTextItems = document.querySelectorAll('a,span,bdi');
+            for (var oldPhoneIndex = 0; oldPhoneIndex < oldPhoneTextItems.length; oldPhoneIndex++) {
+                var oldPhoneItem = oldPhoneTextItems[oldPhoneIndex], oldPhoneText = oldPhoneItem.textContent || '';
+                if (!oldPhoneItem.children.length && /\+(?:98|۹۸)/.test(oldPhoneText)) {
+                    oldPhoneItem.classList.add('coaching-phone-number');
+                    oldPhoneItem.textContent = 'Phone: +60 11-2398 9148';
+                    if (oldPhoneItem.tagName === 'A') oldPhoneItem.href = 'tel:+601123989148';
+                }
+            }
+            var oldFooters = document.querySelectorAll('footer:not(.coaching-global-footer)');
+            for (var footerIndex = 0; footerIndex < oldFooters.length; footerIndex++) oldFooters[footerIndex].remove();
+            function isLime(value) {
+                var match = (value || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+                if (!match) return false;
+                var red = parseInt(match[1], 10), green = parseInt(match[2], 10), blue = parseInt(match[3], 10);
+                return green > 175 && green > red * 1.15 && blue < 140;
+            }
+            var themedElements = document.querySelectorAll('body *');
+            for (var themeIndex = 0; themeIndex < themedElements.length; themeIndex++) {
+                var themedElement = themedElements[themeIndex], themedStyle = window.getComputedStyle(themedElement);
+                if (isLime(themedStyle.backgroundColor)) themedElement.style.setProperty('background-color', '#ad303d', 'important');
+                if (isLime(themedStyle.color)) themedElement.style.setProperty('color', '#ad303d', 'important');
+                if (isLime(themedStyle.borderTopColor)) themedElement.style.setProperty('border-top-color', '#ad303d', 'important');
+                if (isLime(themedStyle.borderRightColor)) themedElement.style.setProperty('border-right-color', '#ad303d', 'important');
+                if (isLime(themedStyle.borderBottomColor)) themedElement.style.setProperty('border-bottom-color', '#ad303d', 'important');
+                if (isLime(themedStyle.borderLeftColor)) themedElement.style.setProperty('border-left-color', '#ad303d', 'important');
+            }
+            if (header) {
+                var headerMail = header.querySelectorAll('a[href^="mailto:"]');
+                for (var mailIndex = 0; mailIndex < headerMail.length; mailIndex++) headerMail[mailIndex].remove();
+                var headerItems = header.querySelectorAll('a, span');
+                for (var itemIndex = 0; itemIndex < headerItems.length; itemIndex++) {
+                    var headerItem = headerItems[itemIndex];
+                    if (headerItem.textContent.indexOf('@@') !== -1 && !headerItem.closest('nav')) headerItem.remove();
+                    else if (/\+\d[\d\s()\-]{6,}/.test(headerItem.textContent) && !headerItem.closest('nav')) {
+                        headerItem.textContent = '+60 11-2398 9148';
+                        if (headerItem.tagName === 'A') headerItem.setAttribute('href', 'tel:+601123989148');
+                    }
+                }
+            }
             var nav = header && header.querySelector('nav');
+            if (nav) {
+                var extraLinks = [
+                    { href: '@Url.Action("Index", "CareerOpportunities")', text: 'Career Opportunities' },
+                    { href: '@Url.Action("Index", "WhyChooseUs")', text: 'Why Choose Coaches Malaysia?' },
+                    { href: '@Url.Action("Index", "Contact")', text: 'Contact Us' }
+                ];
+                var contactLink = null, navLinks = nav.querySelectorAll('a');
+                for (var navIndex = 0; navIndex < navLinks.length; navIndex++) if ((navLinks[navIndex].textContent || '').trim() === 'Contact') { contactLink = navLinks[navIndex]; break; }
+                for (var extraIndex = 0; extraIndex < extraLinks.length; extraIndex++) {
+                    if (nav.querySelector('a[href="' + extraLinks[extraIndex].href + '"]')) continue;
+                    var extraLink = document.createElement('a');
+                    extraLink.href = extraLinks[extraIndex].href;
+                    extraLink.textContent = extraLinks[extraIndex].text;
+                    extraLink.className = 'coaching-extra-link';
+                    if (contactLink) nav.insertBefore(extraLink, contactLink); else nav.appendChild(extraLink);
+                }
+            }
             if (!header || !nav || header.querySelector('.coaching-mobile-menu-button')) return;
             nav.classList.add('coaching-mobile-nav');
             var button = document.createElement('button');
@@ -107,5 +205,40 @@
             nav.parentNode.insertBefore(button, nav.nextSibling);
         }());
     </script>
+<style>
+    .contact-page .contact-hero *, .contact-hero *, .feature-hero * { color:#fff !important; }
+    .certificate-type-card:hover, .certificate-type-card:hover *,
+    .certificate-list a:hover, .certificate-list a:hover *,
+    .certificate-card:hover, .certificate-card:hover * { color:#fff !important; text-decoration:none !important; }
+    .certificate-list a:hover{border-color:#ad303d!important;background:#ad303d!important;box-shadow:0 10px 24px rgba(173,48,61,.22)}
+    .certificate-table td { vertical-align:top; }
+    .certificate-table td strong { display:block; }
+    .coach-hero__slide>picture,.coach-hero__slide>picture>img{display:block;width:100%;height:100%;object-fit:cover}
+    .certificate-list__copy{display:flex;min-width:0;flex-direction:column;gap:4px;font-size:inherit!important}
+    .certificate-list__copy b{color:inherit}
+    .certificate-list__copy small{overflow:hidden;color:#697789;font-size:13px;font-weight:400;line-height:1.55;text-overflow:ellipsis;white-space:nowrap}
+    .certificate-list a:hover .certificate-list__copy small{color:#fff!important}
+    .latin-digits{font-family:Arial,"Segoe UI",sans-serif!important;font-feature-settings:normal!important;font-variant-numeric:lining-nums tabular-nums!important}
+</style>
+<script>
+    (function () {
+        var fa = '۰۱۲۳۴۵۶۷۸۹', ar = '٠١٢٣٤٥٦٧٨٩';
+        function english(value) {
+            return String(value || '').replace(/[۰-۹]/g, function (c) { return fa.indexOf(c); })
+                .replace(/[٠-٩]/g, function (c) { return ar.indexOf(c); });
+        }
+        function normalize(root) {
+            var walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null, false), node;
+            while ((node = walker.nextNode())) {
+                if (node.parentNode && /^(SCRIPT|STYLE)$/.test(node.parentNode.nodeName)) continue;
+                node.nodeValue = english(node.nodeValue).replace(/(\d{4}-\d{2}-\d{2})T00:00:00(?:\.000)?/g, '$1');
+                if (/[0-9]/.test(node.nodeValue) && node.parentElement) node.parentElement.classList.add('latin-digits');
+            }
+            document.querySelectorAll('input,textarea').forEach(function (el) { el.value = english(el.value); if (/[0-9]/.test(el.value)) el.classList.add('latin-digits'); });
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { normalize(document.body); });
+        else normalize(document.body);
+    }());
+</script>
 </body>
 </html>

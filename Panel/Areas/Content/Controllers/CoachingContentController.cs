@@ -281,7 +281,8 @@ WHERE cc.ID=@ID;";
 
         private static void NormalizeSlider(CoachingContentFormModel model)
         {
-            if (model.CategoryId == (byte)CoachingContentCategory.Slider)
+            if (model.CategoryId == (byte)CoachingContentCategory.Slider ||
+                model.CategoryId == (byte)CoachingContentCategory.MobileSlider)
             {
                 model.ShortDescription = null;
                 model.LongDescription = null;

@@ -4,6 +4,7 @@ using System.Configuration;
 using System.Data;
 using System.Data.Entity.Core.EntityClient;
 using System.Data.SqlClient;
+using System.Globalization;
 using System.Web.Http;
 
 namespace Cms.Controllers.Api
@@ -15,7 +16,7 @@ namespace Cms.Controllers.Api
         [Route("")]
         public ApiResult List(string search = null, int? productId = null, int pageIndex = 1, int pageSize = 20)
         {
-            if (!CoachingApiSecurity.IsAuthorized(Request)) return ApiResponse.CreateInvalidKeyResult();
+            if (!CoachingApiSecurity.IsAuthorized(Request)) return CreateError("دسترسی API معتبر نیست.");
             pageIndex = Math.Max(1, pageIndex);
             pageSize = Math.Max(1, Math.Min(100, pageSize));
 
@@ -46,7 +47,7 @@ namespace Cms.Controllers.Api
         [Route("{id:int}")]
         public ApiResult Detail(int id)
         {
-            if (!CoachingApiSecurity.IsAuthorized(Request)) return ApiResponse.CreateInvalidKeyResult();
+            if (!CoachingApiSecurity.IsAuthorized(Request)) return CreateError("دسترسی API معتبر نیست.");
             if (id <= 0) return CreateError("شناسه گواهینامه معتبر نیست.");
 
             try
@@ -143,9 +144,11 @@ OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;";
                 PersonalPictureUrl = MakeAbsoluteUrl(Convert.ToString(reader["PersonalPictureUrl"])),
                 CertificateTitle = Convert.ToString(reader["CertificateTitle"]),
                 CertificateCode = Convert.ToString(reader["CertificateCode"]),
-                CertificateDate = Convert.ToDateTime(reader["CertificateDate"]),
+                CertificateDate = NormalizeCertificateDate(Convert.ToDateTime(reader["CertificateDate"]))
+                    .ToString("yyyy/MM/dd", CultureInfo.InvariantCulture),
                 CreationMode = Convert.ToByte(reader["CreationMode"]),
                 CreatedDateTime = Convert.ToDateTime(reader["CreatedDateTime"])
+                    .ToString("yyyy/MM/dd", CultureInfo.InvariantCulture)
             };
         }
 
@@ -155,6 +158,13 @@ OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY;";
             command.Parameters.Add("@ProductId", SqlDbType.Int).Value = productId.HasValue
                 ? (object)productId.Value
                 : DBNull.Value;
+        }
+
+        private static DateTime NormalizeCertificateDate(DateTime value)
+        {
+            if (value.Year <= 2100) return value.Date;
+            var calendar = new PersianCalendar();
+            return new DateTime(calendar.GetYear(value), calendar.GetMonth(value), calendar.GetDayOfMonth(value));
         }
 
         private string MakeAbsoluteUrl(string value)

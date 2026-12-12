@@ -1,21 +1,84 @@
 @model Coaching.Models.CertificateIndexViewModel
-@{ Layout = "~/Views/Shared/_Layout.cshtml"; }
-@{ ViewBag.Title = "Registered Certificates"; }
+@using System
+@using System.Globalization
+@functions {
+    private string EnglishDigits(string value)
+    {
+        if (String.IsNullOrEmpty(value)) return value;
+        return value
+            .Replace('۰', '0').Replace('۱', '1').Replace('۲', '2').Replace('۳', '3').Replace('۴', '4')
+            .Replace('۵', '5').Replace('۶', '6').Replace('۷', '7').Replace('۸', '8').Replace('۹', '9')
+            .Replace('٠', '0').Replace('١', '1').Replace('٢', '2').Replace('٣', '3').Replace('٤', '4')
+            .Replace('٥', '5').Replace('٦', '6').Replace('٧', '7').Replace('٨', '8').Replace('٩', '9');
+    }
 
-<section class="certificate-page">
-    <header class="certificate-page__head">
-        <div><small>MORABI IRAN ACADEMY</small><h1>Registered Certificates</h1><p>Verify and browse officially registered coaching certificates.</p></div>
-        <form method="get" class="certificate-search"><input name="search" value="@Model.Search" placeholder="Name, title or certificate code" /><button type="submit">Search</button></form>
-    </header>
-
-@if (!string.IsNullOrWhiteSpace(Model.Error)) { <div class="notice error">@Model.Error</div> }
-else if (Model.Result.Items.Count == 0) { <div class="empty-state">No certificate was found.</div> }
-else
-{
-    <div class="certificate-table-wrap">
-        <table class="certificate-table"><thead><tr><th>Certificate Holder</th><th>Certificate</th><th>Code</th><th>Date</th></tr></thead>
-        <tbody>@foreach (var item in Model.Result.Items) { <tr><td><div class="certificate-person">@if (!string.IsNullOrWhiteSpace(item.PersonalPictureUrl)) { <img src="@item.PersonalPictureUrl" alt="@item.EnglishFullName" /> } else { <span></span> }<b>@item.EnglishFullName</b></div></td><td><span class="certificate-badge">@item.CertificateTitle</span></td><td><span class="certificate-code-pill">@item.CertificateCode</span></td><td>@item.CertificateDate</td></tr> }</tbody></table>
-    </div>
-    if (Model.Result.TotalPages > 1) { <nav class="certificate-pagination">@for (var p = 1; p <= Model.Result.TotalPages; p++) { <a class="@(p == Model.Result.PageIndex ? "active" : "")" href="@Url.Action("Index", new { search = Model.Search, pageIndex = p })">@p</a> }</nav> }
+    private string FormatCertificateDate(string value)
+    {
+        if (String.IsNullOrWhiteSpace(value)) return String.Empty;
+        value = EnglishDigits(value.Trim());
+        DateTime date;
+        if (DateTime.TryParse(value, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces, out date))
+            return date.ToString("yyyy/MM/dd", CultureInfo.InvariantCulture);
+        var separator = value.IndexOf('T');
+        return separator > 0 ? value.Substring(0, separator) : value;
+    }
 }
-</section>
+@{ Layout = "~/Views/Shared/_Layout.cshtml"; ViewBag.Title = "Certificate Verification"; }
+
+<main class="verify-page">
+    <section class="verify-hero"><div class="verify-hero__inner"><span class="verify-shield">&#10003;</span><span class="verify-divider"></span><div><h1>CERTIFICATE VERIFICATION</h1><p>Search our official certificate records by name.</p></div></div></section>
+    <div class="verify-container">
+        <section class="verify-search">
+            <div class="verify-heading"><h2>Find a Certificate</h2><p>Enter your name as registered with Coaches Malaysia. No certificate number is required.</p></div>
+            <form id="certificateSearchForm" class="verify-form">
+                <label>First Name<input id="certificateFirstName" type="text" autocomplete="given-name" placeholder="First name" /></label>
+                <label>Last Name<input id="certificateLastName" type="text" autocomplete="family-name" placeholder="Last name" /></label>
+                <button type="submit"><span>&#128269;</span> Search Certificates</button>
+            </form>
+        </section>
+        <section class="verify-results">
+            <div class="verify-results__title"><h2>Search Results</h2><span id="certificateResultCount"></span></div>
+            @if (!String.IsNullOrWhiteSpace(Model.Error))
+            {
+                <div class="verify-api-error">Certificate data could not be loaded: @Model.Error</div>
+            }
+            <div class="verify-table-wrap"><table class="verify-table">
+                <thead><tr><th>Full Name</th><th>Course Title</th><th>Issue Date</th><th>Certificate ID</th><th>Status</th></tr></thead>
+                <tbody id="certificateRows">
+                @foreach (var item in Model.Result.Items)
+                {
+                    <tr data-first="@item.EnglishFirstName" data-last="@item.EnglishLastName">
+                        <td data-label="Full Name"><strong>@item.EnglishFirstName @item.EnglishLastName</strong></td>
+                        <td data-label="Course Title">@item.CertificateTitle</td>
+                        <td data-label="Issue Date">@FormatCertificateDate(item.CertificateDate)</td>
+                        <td data-label="Certificate ID"><code>@item.CertificateCode</code></td>
+                        <td data-label="Status"><span class="verified-badge"><b>&#10003;</b> Verified</span></td>
+                    </tr>
+                }
+                <tr id="certificateEmptyRow" style="display:none"><td colspan="5">No matching certificate was found.</td></tr>
+                </tbody>
+            </table></div>
+            @if (Model.Result.TotalPages > 1)
+            {
+                <nav class="verify-pagination">
+                @for (var p = 1; p <= Model.Result.TotalPages; p++)
+                {
+                    <a class="@(p == Model.Result.PageIndex ? "active" : "")" href="@Url.Action("Index", new { search = Model.Search, page = p })">@p</a>
+                }
+                </nav>
+            }
+        </section>
+        <aside class="verify-note"><span>i</span><p>This system verifies certificates issued by Coaches Malaysia. For third-party certifications, contact the issuing organization.</p></aside>
+    </div>
+</main>
+
+<style>
+    .verify-page~section{display:none!important}.verify-page{background:#fff;color:#0c2348}.verify-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#061d47 0%,#0b2b61 72%,#ad303d 72.2%,#e0002b 100%);color:#fff}.verify-hero:before,.verify-hero:after{content:"";position:absolute;inset:-80px auto -80px -30px;width:210px;background:#d8002d;transform:skewX(-25deg);opacity:.9}.verify-hero:after{left:auto;right:80px;width:90px;opacity:.5}.verify-hero__inner{position:relative;z-index:1;display:flex;align-items:center;width:min(1180px,calc(100% - 40px));min-height:145px;margin:auto;gap:25px}.verify-shield{display:grid;width:82px;height:92px;place-items:center;border:6px solid #fff;border-radius:38% 38% 48% 48%;font-size:45px;font-weight:900}.verify-divider{width:5px;height:85px;background:#e0002b}.verify-hero h1{margin:0;color:#fff;font-size:clamp(34px,4vw,55px);line-height:1;letter-spacing:-1px;white-space:nowrap}.verify-hero p{margin:12px 0 0;font-size:23px;font-style:italic}.verify-container{width:min(1180px,calc(100% - 40px));margin:22px auto 0}.verify-search{padding:18px 28px 22px;border:1px solid #d5dce7;border-radius:15px;background:#fff;box-shadow:0 7px 18px rgba(6,29,71,.1)}.verify-heading{padding-left:17px;border-left:7px solid #e0002b}.verify-heading h2,.verify-results__title h2{margin:0;font-size:30px;line-height:1}.verify-heading p{margin:6px 0 0;font-size:15px;font-style:italic}.verify-form{display:grid;grid-template-columns:1fr 1fr .9fr;gap:28px;align-items:end;margin-top:18px}.verify-form label{font-weight:800}.verify-form input{display:block;width:100%;height:48px;margin-top:7px;padding:0 15px;border:1px solid #8090a7;border-radius:8px;color:#0c2348;background:#fff;font:inherit;box-sizing:border-box}.verify-form button{height:48px;border:0;border-radius:8px;background:#d9002c;color:#fff;font:800 16px inherit;cursor:pointer}.verify-form button:hover{background:#ad303d}.verify-results{margin-top:30px}.verify-results__title{display:flex;align-items:end;justify-content:space-between;margin:0 6px 15px;padding-left:17px;border-left:7px solid #e0002b}.verify-results__title span{font-size:14px;font-style:italic}.verify-table-wrap{overflow:hidden;border:1px solid #d3dae5;border-radius:12px}.verify-table{width:100%;border-collapse:collapse}.verify-table th{padding:14px 20px;background:#092653;color:#fff;text-align:left;font-size:15px}.verify-table td{padding:14px 20px;border-top:1px solid #d8dee8}.verify-table tbody tr:nth-child(even){background:#f1f3f6}.verify-table code{color:#0c2348;background:transparent;font:inherit}.verified-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:#d9f4df;color:#16822e;font-weight:800}.verified-badge b{display:grid;width:22px;height:22px;place-items:center;border-radius:50%;background:#168f39;color:#fff}.verify-pagination{display:flex;justify-content:center;gap:7px;margin-top:20px}.verify-pagination a{display:grid;width:38px;height:38px;place-items:center;border:1px solid #cbd4df;border-radius:8px;color:#0c2348!important;text-decoration:none!important}.verify-pagination a:hover{border-color:#ad303d;background:#ad303d;color:#fff!important}.verify-note{display:flex;align-items:center;gap:14px;margin:28px 0 0;padding:14px 26px;border-radius:10px;background:#edf0f5}.verify-note span{display:grid;flex:0 0 28px;width:28px;height:28px;place-items:center;border:3px solid #0c2348;border-radius:50%;font-weight:900}.verify-note p{margin:0;font-weight:700}
+    @@media(max-width:760px){.verify-hero__inner{min-height:120px;gap:13px}.verify-shield{width:52px;height:60px;border-width:4px;font-size:30px}.verify-divider{height:62px;width:4px}.verify-hero h1{font-size:23px;white-space:normal}.verify-hero p{font-size:14px}.verify-container{width:min(100% - 24px,1180px)}.verify-search{padding:18px}.verify-heading h2,.verify-results__title h2{font-size:24px}.verify-form{grid-template-columns:1fr;gap:13px}.verify-results__title{align-items:flex-start;flex-direction:column;gap:8px}.verify-table-wrap{border:0;overflow:visible}.verify-table thead{display:none}.verify-table,.verify-table tbody,.verify-table tr,.verify-table td{display:block;width:100%;box-sizing:border-box}.verify-table tr{margin-bottom:14px;overflow:hidden;border:1px solid #d3dae5;border-radius:12px;background:#fff!important;box-shadow:0 6px 16px rgba(6,29,71,.07)}.verify-table td{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:10px 14px;text-align:right}.verify-table td:before{content:attr(data-label);color:#66758a;font-size:12px;font-weight:800;text-align:left}.verify-note{align-items:flex-start;padding:15px}.verify-note p{font-size:12px;line-height:1.6}}
+    .verify-page,.verify-page input,.verify-page button,.verify-page table{font-family:Arial,"Segoe UI",sans-serif!important;font-feature-settings:normal!important}.verify-table th,.verify-table td{direction:ltr!important;text-align:left!important}.verify-table td>*{margin-left:0!important;margin-right:auto!important}.verify-pagination a.active{border-color:#ad303d;background:#ad303d;color:#fff!important}
+    .verify-api-error{margin:0 0 16px;padding:14px 18px;border:1px solid #efb3ba;border-radius:9px;background:#fff0f2;color:#a61f31;font-weight:700}
+</style>
+
+<script>
+    (function(){var form=document.getElementById('certificateSearchForm'),rows=[].slice.call(document.querySelectorAll('#certificateRows tr[data-first]')),empty=document.getElementById('certificateEmptyRow'),count=document.getElementById('certificateResultCount');count.textContent=rows.length+' record(s) found';function normalize(value){return(value||'').trim().toLocaleLowerCase();}form.addEventListener('submit',function(event){event.preventDefault();var first=normalize(document.getElementById('certificateFirstName').value),last=normalize(document.getElementById('certificateLastName').value),visible=0;rows.forEach(function(row){var match=(!first||normalize(row.getAttribute('data-first')).indexOf(first)>-1)&&(!last||normalize(row.getAttribute('data-last')).indexOf(last)>-1);row.style.display=match?'':'none';if(match)visible++;});empty.style.display=visible?'none':'';count.textContent=visible+' record(s) found';});}());
+</script>

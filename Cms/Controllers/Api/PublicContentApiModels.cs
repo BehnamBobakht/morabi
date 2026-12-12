@@ -34,9 +34,9 @@ namespace Cms.Controllers.Api
         public string PersonalPictureUrl { get; set; }
         public string CertificateTitle { get; set; }
         public string CertificateCode { get; set; }
-        public DateTime CertificateDate { get; set; }
+        public string CertificateDate { get; set; }
         public byte CreationMode { get; set; }
-        public DateTime CreatedDateTime { get; set; }
+        public string CreatedDateTime { get; set; }
     }
 
     public class CoachingContentApiItem
@@ -68,6 +68,9 @@ namespace Cms.Controllers.Api
                 case 4: return "اسلایدر";
                 case 5: return "انواع گواهینامه‌ها";
                 case 6: return "درباره ما";
+                case 7: return "فرصت‌های شغلی";
+                case 8: return "چرا Coaches Malaysia؟";
+                case 9: return "اسلایدر موبایل";
                 default: return "نامشخص";
             }
         }

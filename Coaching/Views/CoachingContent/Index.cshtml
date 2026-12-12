@@ -1,17 +1,25 @@
 @model Coaching.Models.CoachingHomeViewModel
 @using System.Linq
-@{ ViewBag.Title = "International Sports Coaching Academy"; }
+@{
+    ViewBag.Title = "International Sports Coaching Academy";
+    var heroSliders = Model.Sliders.Count > 0 ? Model.Sliders : Model.MobileSliders;
+}
 
 <section class="coach-hero" id="home">
-    @foreach (var item in Model.Sliders.Select((value, index) => new { value, index }))
+    @foreach (var item in heroSliders.Select((value, index) => new { value, index }))
     {
+        var mobilePicture = Model.MobileSliders.Count == 0
+            ? item.value.PictureUrl
+            : Model.MobileSliders[Math.Min(item.index, Model.MobileSliders.Count - 1)].PictureUrl;
         <article class="coach-hero__slide @(item.index == 0 ? "active" : "")">
-            <img src="@item.value.PictureUrl" alt="@item.value.Title" />
-            <div class="coach-hero__shade"></div>
-            <div class="coach-hero__content"><span>INTERNATIONAL SPORTS COACHING ACADEMY</span><h1>@item.value.Title</h1><p>@item.value.ShortDescription</p><a href="#held">Explore Courses <b>→</b></a></div>
+            <picture>
+                <source media="(max-width:767px)" srcset="@mobilePicture" />
+                <img src="@item.value.PictureUrl" alt="@item.value.Title" />
+            </picture>
+           
         </article>
     }
-    <div class="hero-dots">@for (var i = 0; i < Model.Sliders.Count; i++) { <button type="button" class="@(i == 0 ? "active" : "")" data-slide="@i" aria-label="Slide @(i + 1)"></button> }</div>
+    <div class="hero-dots">@for (var i = 0; i < heroSliders.Count; i++) { <button type="button" class="@(i == 0 ? "active" : "")" data-slide="@i" aria-label="Slide @(i + 1)"></button> }</div>
 </section>
 
 @if (!string.IsNullOrWhiteSpace(Model.Error)) { <div class="notice error">@Model.Error</div> }
@@ -52,13 +60,6 @@
 <section class="home-section certificates">
     <header class="section-title"><i></i><h2>Certificates</h2><span></span><a class="section-link" href="@Url.Action("Index", "Certificate")">Registered Certificates →</a></header>
     <div class="certificate-list">
-        @foreach (var item in Model.CertificateTypes) { <a href="@Url.Action("Index", "Certificate")"><i>▤</i><b>@item.Title</b><span>›</span></a> }
+        @foreach (var item in Model.CertificateTypes) { <a href="@Url.Action("Details", "CoachingContent", new { id = item.Id })"><i>▤</i><span class="certificate-list__copy"><b>@item.Title</b>@if (!string.IsNullOrWhiteSpace(item.ShortDescription)) { <small>@item.ShortDescription</small> }</span><span>›</span></a> }
     </div>
 </section>
-
-<footer class="coach-footer">
-    <div class="footer-brand"><img src="~/Assets/images/coaching-home/CochesLogo.webp" alt="Morabi Iran" /><p>International Sports Coaching Academy</p></div>
-    <div><h4>Quick Links</h4><a href="#home">Home</a><a href="#upcoming">Courses</a><a href="#">About</a><a href="#">Contact</a></div>
-    <div><h4>Contact</h4><p>+98 919 878 0458</p><p>info@morabiiran.com</p></div>
-    <div><h4>Follow Us</h4><p>Instagram</p><p>YouTube</p><p>Telegram</p></div>
-</footer>

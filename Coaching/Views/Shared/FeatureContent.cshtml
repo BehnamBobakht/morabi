@@ -1,0 +1,23 @@
+@model Coaching.Models.FeatureContentPageViewModel
+@{
+    ViewBag.Title = Model.PageTitle;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="feature-page">
+    <section class="feature-hero @(string.IsNullOrWhiteSpace(Model.PictureUrl) ? "feature-hero--plain" : "")">
+        @if (!string.IsNullOrWhiteSpace(Model.PictureUrl)) { <img src="@Model.PictureUrl" alt="@Model.Title" /> }
+        <div class="feature-hero__overlay"></div>
+        <div class="feature-hero__content"><span>@Model.Eyebrow</span><h1>@Model.Title</h1>@if (!string.IsNullOrWhiteSpace(Model.ShortDescription)) { <p>@Model.ShortDescription</p> }</div>
+    </section>
+    <section class="feature-body">
+        @if (!string.IsNullOrWhiteSpace(Model.LongDescription)) { @Html.Raw(Model.LongDescription) }
+        else { <p>Content for this page will be published soon.</p> }
+        <a class="feature-back" href="@Url.Content("~/")">Back to Home <b>&rarr;</b></a>
+    </section>
+</main>
+
+<style>
+    .feature-page{width:min(1180px,calc(100% - 32px));margin:42px auto 0;color:#263f5d}.feature-hero{position:relative;display:flex;align-items:flex-end;min-height:430px;overflow:hidden;border-radius:28px;background:#263f5d;box-shadow:0 24px 65px rgba(29,50,76,.18)}.feature-hero:after{content:"";position:absolute;inset:-40% auto -40% -8%;width:35%;background:#ad303d;transform:skewX(-18deg)}.feature-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.feature-hero__overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,40,64,.96),rgba(38,63,93,.7) 55%,rgba(38,63,93,.2))}.feature-hero__content{position:relative;z-index:2;max-width:850px;padding:62px}.feature-hero__content span{display:inline-block;margin-bottom:16px;padding:8px 13px;border-radius:999px;background:#ad303d;color:#fff;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:none}.feature-hero h1{margin:0;color:#fff;font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-2px;text-transform:none}.feature-hero p{max-width:720px;margin:22px 0 0;color:#e8edf3;font-size:20px;line-height:1.6}.feature-body{margin:22px 0 0;padding:38px;border:1px solid #dfe5ec;border-radius:22px;background:#fff;box-shadow:0 12px 35px rgba(29,50,76,.07);font-size:17px;line-height:1.9}.feature-body h2,.feature-body h3{color:#263f5d}.feature-body a:not(.feature-back){color:#ad303d}.feature-back{display:inline-flex;align-items:center;gap:12px;margin-top:25px;padding:12px 18px;border-radius:10px;background:#ad303d;color:#fff!important;text-decoration:none!important;font-weight:800}.feature-back:hover{background:#912633!important}
+    @@media(max-width:700px){.feature-page{margin-top:22px}.feature-hero{min-height:360px;border-radius:20px}.feature-hero:after{width:45%}.feature-hero__content{padding:30px 24px}.feature-hero h1{font-size:42px;letter-spacing:-1px}.feature-hero p{font-size:15px}.feature-body{padding:24px 20px;font-size:15px}}
+</style>

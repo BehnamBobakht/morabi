@@ -34,6 +34,8 @@ namespace Coaching.Models
 
     public class CertificateItem
     {
+        public string EnglishFirstName { get; set; }
+        public string EnglishLastName { get; set; }
         public int Id { get; set; }
         public int? ProductId { get; set; }
         public string ProductName { get; set; }
@@ -57,7 +59,10 @@ namespace Coaching.Models
                 new SelectListItem { Value = "3", Text = "مجموعه‌های همکار" },
                 new SelectListItem { Value = "4", Text = "اسلایدر" },
                 new SelectListItem { Value = "5", Text = "انواع گواهینامه‌ها" },
-                new SelectListItem { Value = "6", Text = "درباره ما" }
+                new SelectListItem { Value = "6", Text = "درباره ما" },
+                new SelectListItem { Value = "7", Text = "فرصت‌های شغلی" },
+                new SelectListItem { Value = "8", Text = "چرا Coaches Malaysia؟" },
+                new SelectListItem { Value = "9", Text = "اسلایدر موبایل" }
             };
         }
         public PagedResult<CoachingContentItem> Result { get; set; }
@@ -72,6 +77,7 @@ namespace Coaching.Models
         public CoachingHomeViewModel()
         {
             Sliders = new List<CoachingContentItem>();
+            MobileSliders = new List<CoachingContentItem>();
             HeldCourses = new List<CoachingContentItem>();
             FutureCourses = new List<CoachingContentItem>();
             Partners = new List<CoachingContentItem>();
@@ -79,6 +85,7 @@ namespace Coaching.Models
         }
 
         public List<CoachingContentItem> Sliders { get; set; }
+        public List<CoachingContentItem> MobileSliders { get; set; }
         public List<CoachingContentItem> HeldCourses { get; set; }
         public List<CoachingContentItem> FutureCourses { get; set; }
         public List<CoachingContentItem> Partners { get; set; }

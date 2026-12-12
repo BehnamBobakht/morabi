@@ -120,5 +120,8 @@
         <script src="~/Assets/js/jquery.core.js"></script>
         <script src="~/Assets/js/jquery.app.js"></script>
         @RenderSection("Script", false)
-    </body>
+    <script>
+        (function(){if(location.pathname.toLowerCase().indexOf('/content/coachingcontent')<0)return;var data=[['7','فرصت‌های شغلی'],['8','چرا Coaches Malaysia؟']],selects=document.querySelectorAll('select[name*="Category"],select[id*="Category"]');for(var i=0;i<selects.length;i++){for(var j=0;j<data.length;j++)if(!selects[i].querySelector('option[value="'+data[j][0]+'"]'))selects[i].add(new Option(data[j][1],data[j][0]));selects[i].setAttribute('data-val-range-max','8');}if(window.jQuery&&jQuery.fn.selectpicker)jQuery(selects).selectpicker('refresh');}());
+    </script>
+</body>
 </html>
